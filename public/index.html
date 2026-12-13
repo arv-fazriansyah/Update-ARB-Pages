@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UPDATE ARB 2027</title>
+<meta name="description" content="Perbarui VBA dan Ribbon ARB 2027 pada file .xlsb langsung di browser.">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230d9488'/%3E%3Cpath d='M8 10h16M8 14h12M8 18h8' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --card-border: #e2e8f0;
+    --text: #1e293b;
+    --text-muted: #64748b;
+    --primary: #0d9488;
+    --primary-hover: #0f766e;
+    --primary-light: #ccfbf1;
+    --success: #059669;
+    --success-light: #d1fae5;
+    --danger: #dc2626;
+    --danger-light: #fee2e2;
+    --danger-border: #ef4444;
+    --focus: #0d9488;
+    --radius: 10px;
+    --shadow: 0 4px 12px rgba(15, 23, 42, 0.06), 0 2px 4px rgba(15, 23, 42, 0.04);
+    --shadow-hover: 0 12px 24px rgba(15, 23, 42, 0.1), 0 4px 8px rgba(15, 23, 42, 0.06);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-border: #334155;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --primary: #14b8a6;
+      --primary-hover: #0d9488;
+      --primary-light: #134e4a;
+      --success: #10b981;
+      --success-light: #064e3b;
+      --danger: #ef4444;
+      --danger-light: #7f1d1d;
+      --danger-border: #f87171;
+      --shadow: 0 4px 12px rgba(0, 0, 0, 0.3), 0 2px 4px rgba(0, 0, 0, 0.2);
+      --shadow-hover: 0 12px 24px rgba(0, 0, 0, 0.4), 0 4px 8px rgba(0, 0, 0, 0.3);
+    }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  [hidden] { display: none !important; }
+
+  html { -webkit-text-size-adjust: 100%; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+
+  body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    font-size: 15px;
+    line-height: 1.55;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1.5rem 1rem;
+    gap: 1rem;
+    transition: background 0.3s ease, color 0.3s ease;
+  }
+
+  /* Header */
+  .header {
+    text-align: center;
+    max-width: 360px;
+  }
+  .header h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--text);
+  }
+  .header p {
+    margin-top: 0.375rem;
+    font-size: 0.875rem;
+    color: var(--text-muted);
+  }
+
+  /* Card */
+  .card {
+    width: 100%;
+    max-width: 360px;
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    transition: box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+  .card:hover { box-shadow: var(--shadow-hover); }
+  .card-content { padding: 1.25rem; }
+
+  /* Drop zone */
+  .drop-zone {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    width: 100%;
+    padding: 1.125rem 1rem;
+    background: var(--bg);
+    border: 2px dashed var(--card-border);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+  }
+  .drop-zone:hover {
+    border-color: var(--primary);
+    background: var(--primary-light);
+  }
+  .drop-zone:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+    border-color: var(--primary);
+  }
+  .drop-zone.drag {
+    border-color: var(--primary);
+    background: var(--primary-light);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 20%, transparent);
+  }
+  .drop-zone.has-file {
+    border-style: solid;
+    border-color: var(--primary);
+    background: var(--primary-light);
+  }
+  .drop-zone input { display: none; }
+
+  .drop-icon {
+    flex-shrink: 0;
+    width: 1.375rem;
+    height: 1.375rem;
+    color: var(--text-muted);
+    transition: opacity 0.15s ease;
+  }
+  .drop-zone.has-file .drop-icon { opacity: 0; }
+  .drop-zone.has-file .drop-check { opacity: 1; }
+
+  .drop-check {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+    width: 1.375rem;
+    height: 1.375rem;
+    color: var(--primary);
+  }
+
+  .drop-text { min-width: 0; flex: 1; }
+  .drop-label {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .drop-file {
+    display: block;
+    margin-top: 0.1875rem;
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    word-break: break-word;
+  }
+  .drop-zone.has-file .drop-file { color: var(--primary); }
+
+  /* Buttons */
+  .btn-row { display: flex; gap: 0.625rem; margin-top: 0.875rem; }
+  .btn-row > * { flex: 1; }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    width: 100%;
+    min-height: 42px;
+    padding: 0.5rem 1rem;
+    font-family: inherit;
+    font-size: 0.875rem;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    border: 1px solid transparent;
+  }
+  .btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .btn svg { width: 1.125rem; height: 1.125rem; flex-shrink: 0; }
+
+  .btn-primary {
+    color: #fff;
+    background: var(--primary);
+    border-color: var(--primary);
+    box-shadow: 0 2px 6px rgba(13, 148, 136, 0.25);
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: var(--primary-hover);
+    border-color: var(--primary-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(13, 148, 136, 0.35);
+  }
+  .btn-primary:active:not(:disabled) { transform: translateY(0); }
+
+  .btn-ghost {
+    color: var(--text);
+    background: transparent;
+    border-color: var(--card-border);
+  }
+  .btn-ghost:hover:not(:disabled) {
+    background: var(--bg);
+    border-color: var(--text-muted);
+  }
+
+  /* Progress */
+  .progress-wrap { margin-top: 0.75rem; }
+  .progress-track {
+    height: 4px;
+    background: var(--card-border);
+    border-radius: 9999px;
+    overflow: hidden;
+  }
+  .progress-bar {
+    height: 100%;
+    width: 0%;
+    background: var(--primary);
+    border-radius: 9999px;
+    transition: width 0.25s ease;
+  }
+  .progress-bar.complete { background: var(--success); }
+  .progress-bar.error { background: var(--danger); }
+  .progress-bar.indeterminate {
+    width: 30% !important;
+    animation: progress-slide 1.2s ease-in-out infinite;
+  }
+  @keyframes progress-slide {
+    0% { transform: translateX(-150%); }
+    50% { transform: translateX(300%); }
+    100% { transform: translateX(300%); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .progress-bar.indeterminate { animation: none; width: 100% !important; }
+  }
+
+  .progress-info {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 0.375rem;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+  .progress-pct {
+    font-family: "JetBrains Mono", monospace;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  /* Result */
+  .result {
+    margin-top: 0.875rem;
+    padding: 1rem;
+    background: var(--primary-light);
+    border: 1px solid color-mix(in srgb, var(--primary) 30%, transparent);
+    border-radius: 8px;
+    animation: fade-in 0.3s ease;
+  }
+  @keyframes fade-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+  .result-title { font-size: 0.875rem; font-weight: 700; color: var(--primary); margin-bottom: 0.375rem; }
+  .result-name { font-family: "JetBrains Mono", monospace; font-size: 0.75rem; color: var(--text); word-break: break-word; margin-bottom: 0.1875rem; }
+  .result-meta { font-size: 0.75rem; color: var(--text-muted); margin-bottom: 0.75rem; }
+
+  /* Error */
+  .error {
+    margin-top: 0.875rem;
+    padding: 0.875rem 1rem;
+    background: var(--danger-light);
+    border: 1px solid var(--danger-border);
+    border-left: 3px solid var(--danger);
+    border-radius: 8px;
+    animation: fade-in 0.3s ease;
+  }
+  .error-title { display: flex; align-items: center; gap: 0.375rem; font-size: 0.8125rem; font-weight: 700; color: var(--danger); margin-bottom: 0.375rem; }
+  .error-title svg { width: 1.125rem; height: 1.125rem; flex-shrink: 0; }
+  .error-text { font-size: 0.75rem; line-height: 1.55; color: var(--text-muted); white-space: pre-wrap; }
+
+  /* Footer */
+  .footer {
+    max-width: 360px;
+    font-size: 0.6875rem;
+    color: var(--text-muted);
+    text-align: center;
+    line-height: 1.5;
+  }
+
+  /* Responsive */
+  @media (max-width: 420px) {
+    body { padding: 1rem; }
+    .header h1 { font-size: 1.25rem; }
+    .card-content { padding: 1rem; }
+    .btn-row { flex-direction: column; }
+  }
+
+  @media (prefers-contrast: more) {
+    :root { --card-border: #94a3b8; }
+    @media (prefers-color-scheme: dark) { :root { --card-border: #64748b; } }
+  }
+</style>
+</head>
+<body>
+  <header class="header">
+    <h1>Update ARB 2027</h1>
+    <p>Perbarui VBA &amp; Ribbon pada file .xlsb — diproses lokal di browser, file tidak diunggah.</p>
+  </header>
+
+  <main class="card">
+    <div class="card-content">
+      <div class="drop-zone" id="dropZone" role="button" tabindex="0" aria-describedby="dropFile">
+        <input type="file" id="fileInput" accept=".xlsb">
+        <svg class="drop-icon" id="dropIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
+        </svg>
+        <svg class="drop-check" id="dropCheck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+        <div class="drop-text">
+          <span class="drop-label" id="dropLabel">Seret file .xlsb ke sini atau klik untuk pilih</span>
+          <span class="drop-file" id="dropFile">Belum ada file dipilih</span>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-primary" id="runBtn" type="button" disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+          <span id="runLabel">Proses file</span>
+        </button>
+        <button class="btn btn-ghost" id="clearBtn" type="button" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          <span>Bersihkan</span>
+        </button>
+      </div>
+
+      <div class="progress-wrap" id="progressWrap" hidden>
+        <div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
+        <div class="progress-info"><span id="progressStatus">Menyiapkan…</span><span class="progress-pct" id="progressPct">0%</span></div>
+      </div>
+
+      <section class="result" id="result" hidden tabindex="-1" aria-labelledby="resultTitle">
+        <h2 id="resultTitle" class="result-title">File siap diunduh</h2>
+        <p class="result-name" id="resultName"></p>
+        <p class="result-meta" id="resultMeta"></p>
+        <div class="btn-row">
+          <a class="btn btn-primary" id="downloadLink" href="#" download>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"/><path d="m8 12 4 4 4-4"/><path d="M4 20h16"/></svg>
+            <span>Unduh file</span>
+          </a>
+          <button class="btn btn-ghost" id="againBtn" type="button">Proses file lain</button>
+        </div>
+      </section>
+
+      <section class="error" id="error" role="alert" hidden>
+        <h2 class="error-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg><span>Gagal memproses</span></h2>
+        <p class="error-text" id="errorText"></p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    Diproses di browser — file Anda tidak keluar dari perangkat<br>
+    Sumber ARB 2027 · <span id="srcInfo">memuat…</span>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

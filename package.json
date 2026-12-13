@@ -1,0 +1,12 @@
+{
+  "name": "arb-web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "UPDATE ARB 2027 — inject VBA + ribbon ke .xlsb, 100% di browser (Cloudflare Pages).",
+  "scripts": {
+    "build:source": "python scripts/build-source.py",
+    "test": "node scripts/test-inject.js",
+    "dev": "npx wrangler pages dev public"
+  }
+}

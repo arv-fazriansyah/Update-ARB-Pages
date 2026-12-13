@@ -1,0 +1,184 @@
+{
+  "folder": "ARB 2027",
+  "repo": "arv-fazriansyah/updateARB",
+  "branch": "main",
+  "built": "2026-12-13T07:28:50Z",
+  "zip_bytes": 2862856,
+  "files": [
+    {
+      "path": "customUI/_rels/customUI.xml.rels",
+      "size": 2190,
+      "sha256": "a4eb92f0c4fe9c94273828da25e7cc1994905c5c0d4ea590b56e14a17cf8a3da"
+    },
+    {
+      "path": "customUI/_rels/customUI14.xml.rels",
+      "size": 2175,
+      "sha256": "dbb0738a11b4476488d3498a532e3b5b55472bf9a44ce30e0b129ba55f2d2952"
+    },
+    {
+      "path": "customUI/customUI.xml",
+      "size": 18682,
+      "sha256": "12f55add09145b2eb8838d97e2e4a46c5ea8f4b796b2dc01d6576c7e9e5d5838"
+    },
+    {
+      "path": "customUI/customUI14.xml",
+      "size": 18678,
+      "sha256": "12d7285fdbc71164bb7c91196aeb716ed40333de26b9bb0115a8dda222f9965a"
+    },
+    {
+      "path": "customUI/images/analisis.png",
+      "size": 4576,
+      "sha256": "fb4153150e9c104c8f0062b6e124786bcc249c4aa755b8d7bd33160348ebff25"
+    },
+    {
+      "path": "customUI/images/analisis0.png",
+      "size": 4576,
+      "sha256": "fb4153150e9c104c8f0062b6e124786bcc249c4aa755b8d7bd33160348ebff25"
+    },
+    {
+      "path": "customUI/images/data.png",
+      "size": 2273,
+      "sha256": "7b0b6753fe27d5bc594f28545b213cbafdc397dbe15bef6a5e9be64acc10c965"
+    },
+    {
+      "path": "customUI/images/data0.png",
+      "size": 2273,
+      "sha256": "7b0b6753fe27d5bc594f28545b213cbafdc397dbe15bef6a5e9be64acc10c965"
+    },
+    {
+      "path": "customUI/images/download.png",
+      "size": 3282,
+      "sha256": "a3875a6b9d08763f9722e6b4b48cf93d1ab5e959585d3d9c3d1956932197e021"
+    },
+    {
+      "path": "customUI/images/download0.png",
+      "size": 3282,
+      "sha256": "a3875a6b9d08763f9722e6b4b48cf93d1ab5e959585d3d9c3d1956932197e021"
+    },
+    {
+      "path": "customUI/images/grafik.png",
+      "size": 30811,
+      "sha256": "fd6fe4aa94dab69585c41967e41ec13d2137eda4857d70e42ded6b17a03ef7bd"
+    },
+    {
+      "path": "customUI/images/grafik0.png",
+      "size": 30811,
+      "sha256": "fd6fe4aa94dab69585c41967e41ec13d2137eda4857d70e42ded6b17a03ef7bd"
+    },
+    {
+      "path": "customUI/images/harsat.png",
+      "size": 4867,
+      "sha256": "efd863e04526e841bc20f488f2ec55024a0c489cbe906f4251ccc64854c6d364"
+    },
+    {
+      "path": "customUI/images/harsat0.png",
+      "size": 4867,
+      "sha256": "efd863e04526e841bc20f488f2ec55024a0c489cbe906f4251ccc64854c6d364"
+    },
+    {
+      "path": "customUI/images/home.png",
+      "size": 19375,
+      "sha256": "f22e6575f3d609116d989c5a81c476dbc8b45dc2f2ad3d8346cefc9886754754"
+    },
+    {
+      "path": "customUI/images/home0.png",
+      "size": 19375,
+      "sha256": "f22e6575f3d609116d989c5a81c476dbc8b45dc2f2ad3d8346cefc9886754754"
+    },
+    {
+      "path": "customUI/images/kirim_arkas.png",
+      "size": 17392,
+      "sha256": "e3c7916fbcb413fa2ac69e98ed239e0b8efba05f493cbc7d6b2c06f2129edfdf"
+    },
+    {
+      "path": "customUI/images/kirim_arkas0.png",
+      "size": 17392,
+      "sha256": "e3c7916fbcb413fa2ac69e98ed239e0b8efba05f493cbc7d6b2c06f2129edfdf"
+    },
+    {
+      "path": "customUI/images/print.png",
+      "size": 3152,
+      "sha256": "2d2d650a01633f75c1e6833eb4c5574a3241325abd2109299ea77dd4097c03e6"
+    },
+    {
+      "path": "customUI/images/print0.png",
+      "size": 3152,
+      "sha256": "2d2d650a01633f75c1e6833eb4c5574a3241325abd2109299ea77dd4097c03e6"
+    },
+    {
+      "path": "customUI/images/rapor.png",
+      "size": 1769,
+      "sha256": "fbcffd522f8c40651b3fccfb234f259a5faf8fac91fd14df45a7cddddea15838"
+    },
+    {
+      "path": "customUI/images/rapor0.png",
+      "size": 1769,
+      "sha256": "fbcffd522f8c40651b3fccfb234f259a5faf8fac91fd14df45a7cddddea15838"
+    },
+    {
+      "path": "customUI/images/rbk.png",
+      "size": 1114,
+      "sha256": "ddfadc181eec43a6e5fd652906260f9df84fa70472badbaa0e59901748377f2b"
+    },
+    {
+      "path": "customUI/images/rbk0.png",
+      "size": 1114,
+      "sha256": "ddfadc181eec43a6e5fd652906260f9df84fa70472badbaa0e59901748377f2b"
+    },
+    {
+      "path": "customUI/images/rbk1.png",
+      "size": 3299,
+      "sha256": "51b0eb164f3cb4c9a18515cf77f0c6a0e28f1a2e81ad482b5bf34efd05b0a079"
+    },
+    {
+      "path": "customUI/images/rbk10.png",
+      "size": 3299,
+      "sha256": "51b0eb164f3cb4c9a18515cf77f0c6a0e28f1a2e81ad482b5bf34efd05b0a079"
+    },
+    {
+      "path": "customUI/images/reloadrbk.png",
+      "size": 5463,
+      "sha256": "52d6af74fe5468e0d28c62a8c93b2dd17ceb7b1f84ac584794a59f9432e3cfab"
+    },
+    {
+      "path": "customUI/images/reloadrbk0.png",
+      "size": 5463,
+      "sha256": "52d6af74fe5468e0d28c62a8c93b2dd17ceb7b1f84ac584794a59f9432e3cfab"
+    },
+    {
+      "path": "customUI/images/rkas.png",
+      "size": 1796,
+      "sha256": "201ad14ccc90c5d95ec7d83d68598d217bcb4b29de64f2fcd818761aa8b7e73a"
+    },
+    {
+      "path": "customUI/images/rkas0.png",
+      "size": 1796,
+      "sha256": "201ad14ccc90c5d95ec7d83d68598d217bcb4b29de64f2fcd818761aa8b7e73a"
+    },
+    {
+      "path": "customUI/images/save.png",
+      "size": 2306,
+      "sha256": "e59a82eff941cb68a8c78cfced0299155b4e30eda60cf2e2a4703be3bb5dfce8"
+    },
+    {
+      "path": "customUI/images/save0.png",
+      "size": 2306,
+      "sha256": "e59a82eff941cb68a8c78cfced0299155b4e30eda60cf2e2a4703be3bb5dfce8"
+    },
+    {
+      "path": "customUI/images/update.png",
+      "size": 6372,
+      "sha256": "0a26bcca9ff0137d51054bde4968dd302d6809037f18c3b69ff5e886369b32d7"
+    },
+    {
+      "path": "customUI/images/update0.png",
+      "size": 6372,
+      "sha256": "0a26bcca9ff0137d51054bde4968dd302d6809037f18c3b69ff5e886369b32d7"
+    },
+    {
+      "path": "xl/vbaProject.bin",
+      "size": 10037797,
+      "sha256": "9a1c68073d80ec240ecc3aea066540f80fb1488e6f4f2a45ad21fec1a57ffcff"
+    }
+  ]
+}
