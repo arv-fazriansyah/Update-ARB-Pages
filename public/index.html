@@ -139,6 +139,18 @@
     margin-bottom: 0.375rem;
     border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
   }
+  .header .version-badge {
+    margin-top: 0.5rem;
+    margin-bottom: 0;
+    background: var(--success-light);
+    color: var(--success);
+    border-color: color-mix(in srgb, var(--success) 30%, transparent);
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.625rem;
+    text-transform: none;
+    letter-spacing: normal;
+  }
+  .header .version-badge[hidden] { display: none; }
   .header h1 {
     font-size: clamp(1.5rem, 4.5vw, 1.875rem);
     font-weight: 700;
@@ -497,6 +509,7 @@
     <span class="badge">ARB 2027 · Pembaruan VBA</span>
     <h1>ARB 2027 Updater</h1>
     <p>Sisipkan kode VBA &amp; Ribbon ke file .xlsb Anda — semuanya berjalan di browser, file tidak pernah keluar dari perangkat.</p>
+    <span class="badge version-badge" id="versionBadge" hidden>v<span id="versionText">—</span></span>
   </header>
 
   <main class="card">

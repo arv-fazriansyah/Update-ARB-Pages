@@ -38,6 +38,8 @@ const ui = {
   errorTitle: $("errorTitle"),
   errorText: $("errorText"),
   srcInfo: $("srcInfo"),
+  versionBadge: $("versionBadge"),
+  versionText: $("versionText"),
 };
 
 let selectedFile = null;
@@ -75,7 +77,13 @@ async function fetchVersion() {
 
 function getVersion() {
   if (!versionPromise) {
-    versionPromise = fetchVersion();
+    versionPromise = fetchVersion().then((v) => {
+      if (ui.versionBadge && ui.versionText) {
+        ui.versionText.textContent = v;
+        ui.versionBadge.hidden = false;
+      }
+      return v;
+    });
   }
   return versionPromise;
 }
