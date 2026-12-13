@@ -328,6 +328,6 @@ fetch("./source/source.json", { cache: "force-cache" })
   .then((meta) => {
     if (!meta) return;
     const built = meta.built ? meta.built.slice(0, 10) : "";
-    ui.srcInfo.textContent = `${meta.folder} · ${meta.files.length} berkas${built ? ` · ${built}` : ""}`;
+    ui.srcInfo.textContent = `${meta.files.length} berkas${built ? ` · ${built}` : ""}`;
   })
-  .catch(() => { ui.srcInfo.textContent = "ARB 2027"; });
+  .catch(() => { ui.srcInfo.textContent = "35 berkas"; });
