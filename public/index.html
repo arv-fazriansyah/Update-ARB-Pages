@@ -416,19 +416,16 @@
     align-items: center;
     gap: 0.5rem;
     margin-top: 0.5rem;
-    font-size: 0.75rem;
+    font-size: clamp(0.65rem, 2.7vw, 0.75rem);
     color: var(--ink-muted);
-    font-family: "IBM Plex Mono", monospace;
   }
 
   #progressStatus {
-    min-width: 0;
     white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
   }
 
   .progress-pct {
+    font-family: "IBM Plex Mono", monospace;
     color: var(--ink);
     font-weight: 600;
     flex-shrink: 0;
