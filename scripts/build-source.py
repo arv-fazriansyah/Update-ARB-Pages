@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import shutil
 import tempfile
 import urllib.request
@@ -21,9 +22,24 @@ OUT_DIR = ROOT / "public" / "source"
 OUT_ZIP = OUT_DIR / "arb-source.zip"
 OUT_JSON = OUT_DIR / "source.json"
 
-GITHUB_REPO = "arv-fazriansyah/updateARB"
+
+def load_env(path: Path) -> dict[str, str]:
+    env: dict[str, str] = {}
+    if not path.is_file():
+        return env
+    for raw in path.read_text(encoding="utf-8").splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, val = line.split("=", 1)
+        env[key.strip()] = val.strip().strip('"').strip("'")
+    return env
+
+
+_ENV = load_env(ROOT / ".env")
+GITHUB_REPO = os.environ.get("ARB_REPO") or _ENV.get("ARB_REPO", "arv-fazriansyah/updateARB")
 GITHUB_BRANCHES = ["main", "master"]
-ARB_FOLDER = "ARB 2027"
+ARB_FOLDER = os.environ.get("ARB_FOLDER") or _ENV.get("ARB_FOLDER", f"ARB {os.environ.get('ARB_YEAR') or _ENV.get('ARB_YEAR', '2027')}")
 
 
 def download_repo() -> tuple[Path, str]:

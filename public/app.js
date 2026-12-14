@@ -1,6 +1,7 @@
 // UPDATE ARB 2027 — UI browser (dark violet theme, glassmorphism).
 // Semua pemrosesan berkas terjadi di perangkat pengguna.
 import { unzipSync } from "./vendor/fflate.js";
+import { FOLDER, YEAR } from "./config.js";
 import {
   MIME_XLSB,
   NPSN,
@@ -9,7 +10,6 @@ import {
   cleanVersi,
   inject,
   parseVersion,
-  YEAR,
 } from "./lib/inject.js";
 
 const SOURCE_ZIP = "./source/arb-source.zip";
@@ -38,6 +38,8 @@ const ui = {
   errorTitle: $("errorTitle"),
   errorText: $("errorText"),
   srcInfo: $("srcInfo"),
+  srcFolder: $("srcFolder"),
+  appTitle: $("appTitle"),
   versionBadge: $("versionBadge"),
   versionText: $("versionText"),
 };
@@ -329,6 +331,9 @@ ui.clearBtn.addEventListener("click", resetAll);
 ui.againBtn.addEventListener("click", resetAll);
 
 // init
+document.title = `ARB ${YEAR} Updater`;
+if (ui.appTitle) ui.appTitle.textContent = `ARB ${YEAR} Updater`;
+if (ui.srcFolder) ui.srcFolder.textContent = FOLDER;
 getVersion();
 
 // source info
@@ -336,6 +341,7 @@ fetch("./source/source.json", { cache: "force-cache" })
   .then((r) => (r.ok ? r.json() : null))
   .then((meta) => {
     if (!meta) return;
+    if (ui.srcFolder && meta.folder) ui.srcFolder.textContent = meta.folder;
     const built = meta.built ? meta.built.slice(0, 10) : "";
     ui.srcInfo.textContent = `${meta.files.length} berkas${built ? ` · ${built}` : ""}`;
   })

@@ -6,10 +6,9 @@
 // tulis entry source yang belum ada. Sama persis dengan inject() di
 // update_arb_gui.pyw.
 import { unzipSync, zipSync } from "../vendor/fflate.js";
+import { NPSN, VERSION_URL, YEAR } from "../config.js";
 
-export const YEAR = "2027";
-export const VERSION_URL = "https://user.fazriansyah.eu.org/rbk2027";
-export const NPSN = "12345";
+export { NPSN, VERSION_URL, YEAR };
 
 // Sama dengan VERSI_PREFIX_RE di update_arb_gui.pyw
 const VERSI_PREFIX_RE = /^\s*v?\d+(?:[.\-]\d+)*(?:\s*-\s*|\s*$)/i;

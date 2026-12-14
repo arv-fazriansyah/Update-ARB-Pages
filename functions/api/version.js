@@ -1,25 +1,29 @@
 // Pages Function: /api/version
-// Ambil versi ARB 2027 dari server versi, cache 10 menit di edge.
+// Ambil versi ARB dari server versi, cache 10 menit di edge.
 // CPU ~1 ms, aman untuk free plan.
-const VERSION_URL = "https://user.fazriansyah.eu.org/rbk2027";
-const NPSN = "12345";
+import {
+  NPSN as DEFAULT_NPSN,
+  VERSION_URL as DEFAULT_VERSION_URL,
+  YEAR as DEFAULT_YEAR,
+} from "../../public/config.js";
+
 const CACHE_TTL = 600;
 
-function cleanVersi(value) {
+function cleanVersi(value, fallbackYear = DEFAULT_YEAR) {
   const s = String(value).replace(/[\\/:*?"<>|]+/g, "-").trim();
-  return s || "2027";
+  return s || fallbackYear;
 }
 
-function parseVersion(text) {
+function parseVersion(text, fallbackYear = DEFAULT_YEAR) {
   try {
     const data = JSON.parse(text);
     if (data && typeof data === "object" && !Array.isArray(data)) {
       for (const key of ["versi", "version", "v", "kode", "arb"]) {
         const v = data[key];
-        if (v !== undefined && v !== null && v !== "") return cleanVersi(v);
+        if (v !== undefined && v !== null && v !== "") return cleanVersi(v, fallbackYear);
       }
     } else if (data !== null && typeof data !== "object") {
-      return cleanVersi(data);
+      return cleanVersi(data, fallbackYear);
     }
   } catch {
     /* bukan JSON */
@@ -35,19 +39,19 @@ function parseVersion(text) {
     for (let j = 0; j < rows[i].length; j++) {
       if (keys.has(rows[i][j].toLowerCase())) {
         const next = rows[i + 1];
-        if (next && next[j]) return cleanVersi(next[j]);
+        if (next && next[j]) return cleanVersi(next[j], fallbackYear);
       }
     }
   }
 
   for (const row of rows) {
     for (const cell of row) {
-      if (/^\d{4}(?:[.\-]\d+)*$/.test(cell)) return cleanVersi(cell);
+      if (/^\d{4}(?:[.\-]\d+)*$/.test(cell)) return cleanVersi(cell, fallbackYear);
     }
   }
 
   const m = String(text).match(/\d{4}(?:[.\-]\d+)*/);
-  return cleanVersi(m ? m[0] : String(text).slice(0, 40));
+  return cleanVersi(m ? m[0] : String(text).slice(0, 40), fallbackYear);
 }
 
 const json = (body, status = 200) =>
@@ -60,17 +64,21 @@ const json = (body, status = 200) =>
     },
   });
 
-export async function onRequestGet() {
+export async function onRequestGet({ env = {} } = {}) {
+  const year = env.ARB_YEAR || DEFAULT_YEAR;
+  const versionUrl = env.ARB_VERSION_URL || DEFAULT_VERSION_URL;
+  const npsn = env.ARB_NPSN || DEFAULT_NPSN;
+
   try {
-    const resp = await fetch(`${VERSION_URL}?npsn=${encodeURIComponent(NPSN)}`, {
+    const resp = await fetch(`${versionUrl}?npsn=${encodeURIComponent(npsn)}`, {
       headers: { "user-agent": "arb-web/1.0" },
     });
     if (!resp.ok) {
-      return json({ version: "2027", source: "fallback", reason: `HTTP ${resp.status}` });
+      return json({ version: year, source: "fallback", reason: `HTTP ${resp.status}` });
     }
     const text = await resp.text();
-    return json({ version: parseVersion(text), source: "remote" });
+    return json({ version: parseVersion(text, year), source: "remote" });
   } catch (err) {
-    return json({ version: "2027", source: "fallback", reason: String(err) });
+    return json({ version: year, source: "fallback", reason: String(err) });
   }
 }
