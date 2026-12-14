@@ -27,6 +27,8 @@
     --border-strong: #a7bdb0;
     --danger: #c8372d;
     --danger-soft: #fdf1f0;
+    --warning: #b45309;
+    --warning-soft: #fef6e7;
     --shadow: 0 18px 40px -16px rgba(17, 28, 22, 0.14), 0 2px 6px rgba(17, 28, 22, 0.05);
     --radius: 12px;
     --radius-sm: 8px;
@@ -50,6 +52,8 @@
       --border-strong: #385244;
       --danger: #f06459;
       --danger-soft: rgba(240, 100, 89, 0.12);
+      --warning: #fbbf24;
+      --warning-soft: rgba(251, 191, 36, 0.12);
       --shadow: 0 24px 48px -16px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.35);
       --focus: #22c57e;
     }
@@ -156,6 +160,27 @@
     border-radius: 50%;
     background: var(--primary);
   }
+
+  @keyframes versionShimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+
+  .version-pill.is-skeleton {
+    min-width: 72px;
+    color: transparent;
+    border-color: transparent;
+    background: linear-gradient(
+      90deg,
+      var(--surface) 25%,
+      var(--border) 50%,
+      var(--surface) 75%
+    );
+    background-size: 200% 100%;
+    animation: versionShimmer 1.4s ease-in-out infinite;
+    user-select: none;
+  }
+  .version-pill.is-skeleton::before { opacity: 0; }
 
   .brand-rail h1 {
     font-size: 1.375rem;
@@ -409,6 +434,40 @@
     flex-shrink: 0;
   }
 
+  /* Warning pengingat unblock */
+  .unblock-warning {
+    margin-top: 0.875rem;
+    padding: 0.75rem 0.875rem;
+    background: var(--warning-soft);
+    border: 1px solid color-mix(in srgb, var(--warning) 35%, transparent);
+    border-left: 4px solid var(--warning);
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: flex-start;
+    gap: 0.625rem;
+    font-size: 0.75rem;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+
+  .unblock-warning svg {
+    width: 1rem;
+    height: 1rem;
+    color: var(--warning);
+    flex-shrink: 0;
+    margin-top: 0.125rem;
+  }
+
+  .unblock-warning strong {
+    color: var(--warning);
+    font-weight: 700;
+  }
+
+  .workspace:has(#result:not([hidden])) .unblock-warning,
+  .workspace:has(#error:not([hidden])) .unblock-warning {
+    display: none;
+  }
+
   /* Result */
   .result {
     margin-top: 1rem;
@@ -532,7 +591,7 @@
     <aside class="brand-rail">
       <div class="brand-top">
         <img src="/logo.png" alt="ARB 2027 Logo" class="logo">
-        <span class="version-pill" id="versionBadge"><span id="versionText">—</span></span>
+        <span class="version-pill is-skeleton" id="versionBadge"><span id="versionText">2027.00</span></span>
         <h1>ARB 2027 Updater</h1>
         <p class="brand-desc">Perbarui kode VBA &amp; Ribbon pada file .xlsb Anda secara instan.</p>
       </div>
@@ -571,6 +630,10 @@
       <div class="progress-wrap" id="progressWrap" hidden>
         <div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
         <div class="progress-info"><span id="progressStatus">Menyiapkan…</span><span class="progress-pct" id="progressPct">0%</span></div>
+        <div class="unblock-warning" role="note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <span><strong>Penting:</strong> Setelah file selesai diunduh, klik kanan file → <strong>Properties</strong> → centang <strong>Unblock</strong> agar macro VBA berjalan di Excel.</span>
+        </div>
       </div>
 
       <section class="result" id="result" hidden tabindex="-1" aria-labelledby="resultTitle">

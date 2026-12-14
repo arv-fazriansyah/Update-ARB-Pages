@@ -81,6 +81,7 @@ function getVersion() {
       if (ui.versionBadge && ui.versionText) {
         ui.versionText.textContent = v;
         ui.versionBadge.hidden = false;
+        ui.versionBadge.classList.remove("is-skeleton");
       }
       return v;
     });
