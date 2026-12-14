@@ -453,6 +453,26 @@
   .result-name { font-family: "JetBrains Mono", monospace; font-size: 0.75rem; color: var(--fg); word-break: break-word; margin-bottom: 0.25rem; }
   .result-meta { font-size: 0.75rem; color: var(--fg-muted); margin-bottom: 1rem; }
 
+  /* Note / warning */
+  .note {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    margin-top: 0.875rem;
+    padding: 0.75rem 0.875rem;
+    background: var(--danger-light);
+    border: 1px solid color-mix(in srgb, var(--danger) 25%, transparent);
+    border-left: 3px solid var(--danger);
+    border-radius: var(--radius-sm);
+    font-size: 0.75rem;
+    line-height: 1.55;
+    color: var(--fg);
+    animation: fadeIn 0.3s ease;
+  }
+  .note svg { width: 1.125rem; height: 1.125rem; flex-shrink: 0; color: var(--danger); margin-top: 1px; }
+  .note strong { color: var(--danger); font-weight: 700; }
+  .note em { font-style: normal; font-weight: 600; color: var(--fg); }
+
   /* Error */
   .error {
     margin-top: 0.75rem;
@@ -550,6 +570,10 @@
             <span>Unduh file</span>
           </a>
           <button class="btn btn-ghost" id="againBtn" type="button">Proses file lain</button>
+        </div>
+        <div class="note" role="note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <span><strong>Jangan lupa unblock file.</strong> Setelah diunduh, klik kanan file → <em>Properties</em> → centang <em>Unblock</em> → <em>OK</em>. Tanpa ini, macro VBA tidak akan berjalan.</span>
         </div>
       </section>
 
