@@ -9,53 +9,54 @@
 <link rel="icon" href="/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #fafafa;
-    --bg-elevated: #ffffff;
-    --fg: #0f172a;
-    --fg-muted: #64748b;
-    --accent: #6366f1;
-    --accent-strong: #4f46e5;
-    --accent-light: #eef2ff;
-    --accent-gradient: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #ec4899 100%);
-    --border: #e2e8f0;
-    --border-strong: #cbd5e1;
-    --success: #10b981;
-    --success-light: #ecfdf5;
-    --danger: #ef4444;
-    --danger-light: #fef2f2;
-    --radius: 14px;
-    --radius-sm: 10px;
-    --shadow-sm: 0 1px 2px rgba(15,23,42,0.04);
-    --shadow: 0 4px 16px rgba(15,23,42,0.06), 0 1px 4px rgba(15,23,42,0.04);
-    --shadow-lg: 0 20px 40px rgba(15,23,42,0.1), 0 8px 16px rgba(15,23,42,0.06);
-    --focus: #6366f1;
+    --bg: #f2f5f3;
+    --grid-line: rgba(15, 118, 74, 0.055);
+    --surface: #ffffff;
+    --surface-alt: #e9efea;
+    --surface-hover: #dfeae2;
+    --ink: #111c16;
+    --ink-muted: #52665a;
+    --primary: #0f764a;
+    --primary-strong: #0a5c39;
+    --primary-ink: #ffffff;
+    --primary-soft: rgba(15, 118, 74, 0.1);
+    --border: #d1ddd5;
+    --border-strong: #a7bdb0;
+    --danger: #c8372d;
+    --danger-soft: #fdf1f0;
+    --shadow: 0 18px 40px -16px rgba(17, 28, 22, 0.14), 0 2px 6px rgba(17, 28, 22, 0.05);
+    --radius: 12px;
+    --radius-sm: 8px;
+    --focus: #0f764a;
   }
 
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #0a0a0f;
-      --bg-elevated: #12121a;
-      --fg: #f8fafc;
-      --fg-muted: #8892a6;
-      --accent: #818cf8;
-      --accent-strong: #6366f1;
-      --accent-light: #1e1b4b;
-      --accent-gradient: linear-gradient(135deg, #818cf8 0%, #a78bfa 50%, #f472b6 100%);
-      --border: #27273a;
-      --border-strong: #3f3f5a;
-      --success: #34d399;
-      --success-light: #064e3b;
-      --danger: #f87171;
-      --danger-light: #7f1d1d;
+      --bg: #0b120e;
+      --grid-line: rgba(34, 197, 126, 0.05);
+      --surface: #121c16;
+      --surface-alt: #18251e;
+      --surface-hover: #1f3027;
+      --ink: #ecf3ee;
+      --ink-muted: #8ea396;
+      --primary: #22c57e;
+      --primary-strong: #18a868;
+      --primary-ink: #071910;
+      --primary-soft: rgba(34, 197, 126, 0.12);
+      --border: #25372d;
+      --border-strong: #385244;
+      --danger: #f06459;
+      --danger-soft: rgba(240, 100, 89, 0.12);
+      --shadow: 0 24px 48px -16px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.35);
+      --focus: #22c57e;
     }
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
   [hidden] { display: none !important; }
-
   html { -webkit-text-size-adjust: 100%; }
 
   @media (prefers-reduced-motion: reduce) {
@@ -65,151 +66,149 @@
   body {
     min-height: 100vh;
     height: 100dvh;
-    background: var(--bg);
-    color: var(--fg);
-    font-family: "Space Grotesk", system-ui, sans-serif;
+    background-color: var(--bg);
+    background-image:
+      linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+    background-size: 28px 28px;
+    color: var(--ink);
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
     font-size: 15px;
-    line-height: 1.6;
+    line-height: 1.55;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 1rem;
+    padding: 1.25rem;
     gap: 0.75rem;
-    transition: background 0.4s ease, color 0.4s ease;
-    position: relative;
-    overflow-x: hidden;
-    overflow-y: hidden;
+    overflow: hidden;
   }
 
-  /* Animated background blobs */
-  body::before,
-  body::after {
-    content: "";
-    position: fixed;
-    border-radius: 50%;
-    filter: blur(80px);
-    opacity: 0.15;
-    pointer-events: none;
-    z-index: -1;
-    transition: opacity 0.4s ease;
-  }
-  body::before {
-    width: 300px;
-    height: 300px;
-    top: -100px;
-    right: -100px;
-    background: var(--accent);
-  }
-  body::after {
-    width: 250px;
-    height: 250px;
-    bottom: -80px;
-    left: -80px;
-    background: #ec4899;
-  }
-  @media (prefers-color-scheme: dark) {
-    body::before { opacity: 0.1; }
-    body::after { opacity: 0.08; }
-  }
-
-  /* Header */
-  .header {
-    text-align: center;
-    max-width: 400px;
-    animation: slideDown 0.6s ease-out;
-    flex-shrink: 0;
-  }
-  .header .logo {
-    display: block;
-    width: 80px;
-    height: 80px;
-    margin: 0 auto 0.5rem;
-    filter: drop-shadow(0 4px 12px rgba(99, 102, 241, 0.4));
-  }
-  @keyframes slideDown {
-    from { opacity: 0; transform: translateY(-20px); }
-    to { opacity: 1; transform: none; }
-  }
-  .header .badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.375rem;
-    padding: 0.25rem 0.75rem;
-    font-size: 0.625rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    background: var(--accent-light);
-    color: var(--accent);
-    border-radius: 9999px;
-    margin-bottom: 0.375rem;
-    border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
-  }
-  .header .version-badge {
-    background: var(--success-light);
-    color: var(--success);
-    border-color: color-mix(in srgb, var(--success) 30%, transparent);
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.625rem;
-    text-transform: none;
-    letter-spacing: normal;
-  }
-  .header h1 {
-    font-size: clamp(1.5rem, 4.5vw, 1.875rem);
-    font-weight: 700;
-    letter-spacing: -0.03em;
-    line-height: 1.15;
-    background: var(--accent-gradient);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-  .header p {
-    margin-top: 0.375rem;
-    font-size: 0.8125rem;
-    color: var(--fg-muted);
-    font-weight: 400;
-  }
-
-  /* Card */
-  .card {
+  /* Workbench shell */
+  .shell {
     width: 100%;
-    max-width: 400px;
-    min-height: 300px;
+    max-width: 720px;
     flex: 0 1 auto;
-    background: var(--bg-elevated);
+    min-height: 0;
+    background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius);
     box-shadow: var(--shadow);
+    display: grid;
+    grid-template-columns: 310px 1fr;
     overflow: hidden;
-    animation: slideUp 0.6s ease-out 0.1s both;
-    position: relative;
+    animation: shellIn 0.35s ease-out;
+  }
+
+  @keyframes shellIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  /* Left rail: brand & status */
+  .brand-rail {
+    background: var(--surface-alt);
+    border-right: 1px solid var(--border);
+    padding: 1.5rem 1.25rem;
     display: flex;
     flex-direction: column;
+    align-items: center;
+    text-align: center;
+    justify-content: space-between;
+    gap: 1.25rem;
   }
-  .card-content {
-    flex: 1;
+
+  .brand-top {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+  }
+
+  .logo {
+    display: block;
+    width: 76px;
+    height: 76px;
+    margin: 0 auto 0.875rem;
+    object-fit: contain;
+  }
+
+  .version-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.2rem 0.625rem;
+    border-radius: 6px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    border: 1px solid color-mix(in srgb, var(--primary) 28%, transparent);
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    margin-bottom: 0.625rem;
+    white-space: nowrap;
+  }
+
+  .version-pill::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--primary);
+  }
+
+  .brand-rail h1 {
+    font-size: 1.375rem;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+
+  .brand-desc {
+    margin-top: 0.5rem;
+    font-size: 0.8125rem;
+    color: var(--ink-muted);
+    line-height: 1.5;
+  }
+
+  .brand-meta {
+    width: 100%;
+    padding-top: 0.875rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.6875rem;
+    color: var(--ink-muted);
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .brand-meta > span {
+    white-space: nowrap;
+  }
+
+  .brand-meta strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .src-line {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.65rem;
+    white-space: nowrap;
+  }
+
+  /* Right pane: workspace */
+  .workspace {
+    min-width: 0;
+    min-height: 340px;
+    padding: 1.75rem;
     overflow-y: auto;
-    min-height: 0;
-    padding: 1.5rem;
     display: flex;
     flex-direction: column;
     justify-content: center;
     justify-content: safe center;
-  }
-  @keyframes slideUp {
-    from { opacity: 0; transform: translateY(20px); }
-    to { opacity: 1; transform: none; }
-  }
-  .card::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 3px;
-    background: var(--accent-gradient);
   }
 
   /* Drop zone */
@@ -217,95 +216,94 @@
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: center;
     text-align: center;
     gap: 0.5rem;
     width: 100%;
+    min-height: 186px;
     padding: 1.5rem 1.25rem;
-    background: color-mix(in srgb, var(--accent) 3%, var(--bg));
-    border: 2px dashed var(--border);
+    background: var(--bg);
+    border: 1.5px dashed var(--border-strong);
     border-radius: var(--radius-sm);
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: border-color 0.18s ease, background-color 0.18s ease;
     position: relative;
-    overflow: hidden;
   }
-  .drop-zone::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: var(--accent-gradient);
-    opacity: 0;
-    transition: opacity 0.2s ease;
-  }
+
   .drop-zone:hover {
-    border-color: var(--accent);
-    background: var(--accent-light);
-    transform: translateY(-2px);
-    box-shadow: var(--shadow);
+    border-color: var(--primary);
+    background: var(--primary-soft);
   }
-  .drop-zone:hover::after { opacity: 0.03; }
+
   .drop-zone:focus-visible {
     outline: 2px solid var(--focus);
     outline-offset: 2px;
-    border-color: var(--accent);
+    border-color: var(--primary);
   }
+
   .drop-zone.drag {
-    border-color: var(--accent);
-    background: var(--accent-light);
-    transform: scale(1.01);
+    border-color: var(--primary);
+    border-style: solid;
+    background: var(--primary-soft);
   }
-  .drop-zone.drag::after { opacity: 0.05; }
+
   .drop-zone.has-file {
     border-style: solid;
-    border-color: var(--accent);
-    background: var(--accent-light);
+    border-color: var(--primary);
+    background: var(--primary-soft);
   }
+
   .drop-zone input { display: none; }
 
-  .drop-icon {
-    width: 2.5rem;
-    height: 2.5rem;
-    color: var(--accent);
-    stroke-width: 1.5;
-    transition: transform 0.3s ease;
+  .drop-icon-wrap {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    display: grid;
+    place-items: center;
+    margin-bottom: 0.25rem;
   }
-  .drop-zone:hover .drop-icon { transform: translateY(-3px); }
-  .drop-zone.has-file .drop-icon { opacity: 0; pointer-events: none; }
-  .drop-zone.has-file .drop-check { opacity: 1; transform: scale(1); }
 
+  .drop-icon,
   .drop-check {
-    position: absolute;
-    opacity: 0;
-    transform: scale(0.5);
-    pointer-events: none;
-    width: 2.5rem;
-    height: 2.5rem;
-    color: var(--success);
-    stroke-width: 2.5;
-    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    width: 1.375rem;
+    height: 1.375rem;
+    color: var(--primary);
   }
 
   .drop-label {
-    font-size: 0.8125rem;
+    font-size: clamp(0.72rem, 3.2vw, 0.875rem);
     font-weight: 600;
-    color: var(--fg);
+    color: var(--ink);
+    max-width: 100%;
+    white-space: nowrap;
+  }
+
+  .drop-file {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.75rem;
+    color: var(--ink-muted);
+    max-width: 100%;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    max-width: 100%;
   }
-  .drop-file {
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.6875rem;
-    color: var(--fg-muted);
-    word-break: break-word;
-    max-width: 100%;
+
+  .drop-zone.has-file .drop-file {
+    color: var(--primary);
+    font-weight: 600;
   }
-  .drop-zone.has-file .drop-file { color: var(--accent); font-weight: 500; }
 
   /* Buttons */
-  .btn-row { display: flex; gap: 0.625rem; margin-top: 0.75rem; }
+  .btn-row {
+    display: flex;
+    gap: 0.625rem;
+    margin-top: 0.875rem;
+  }
   .btn-row > * { flex: 1; }
+  .drop-zone[hidden] + .btn-row { display: none; }
 
   .btn {
     display: inline-flex;
@@ -318,129 +316,107 @@
     font-family: inherit;
     font-size: 0.875rem;
     font-weight: 600;
-    letter-spacing: 0.01em;
     border-radius: var(--radius-sm);
     cursor: pointer;
-    transition: all 0.2s ease;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
     border: 1px solid transparent;
-    position: relative;
-    overflow: hidden;
   }
+
   .btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
-  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
-  .btn svg { width: 1.25rem; height: 1.25rem; flex-shrink: 0; }
+  .btn:disabled { opacity: 0.48; cursor: not-allowed; }
+  .btn svg { width: 1.125rem; height: 1.125rem; flex-shrink: 0; }
 
   .btn-primary {
-    color: #fff;
-    background: var(--accent-gradient);
-    border-color: transparent;
-    box-shadow: 0 4px 14px rgba(99, 102, 241, 0.35);
+    color: var(--primary-ink);
+    background: var(--primary);
   }
   .btn-primary:hover:not(:disabled) {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 24px rgba(99, 102, 241, 0.45);
+    background: var(--primary-strong);
   }
-  .btn-primary:active:not(:disabled) { transform: translateY(0); }
-  .btn-primary::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(135deg, rgba(255,255,255,0.2) 0%, transparent 50%);
-    opacity: 0;
-    transition: opacity 0.2s ease;
-  }
-  .btn-primary:hover:not(:disabled)::after { opacity: 1; }
+  .btn-primary:active:not(:disabled) { transform: translateY(1px); }
 
   .btn-ghost {
-    color: var(--accent);
-    background: var(--accent-light);
-    border-color: color-mix(in srgb, var(--accent) 30%, transparent);
+    color: var(--ink);
+    background: var(--surface-alt);
+    border-color: var(--border);
   }
   .btn-ghost:hover:not(:disabled) {
-    background: color-mix(in srgb, var(--accent) 15%, var(--bg));
-    border-color: var(--accent);
-    color: var(--accent-strong);
-    transform: translateY(-1px);
+    background: var(--surface-hover);
+    border-color: var(--border-strong);
   }
-  .btn-ghost:focus-visible { outline-color: var(--accent); }
 
   /* Progress */
-  .drop-zone[hidden] + .btn-row { display: none; }
+  .progress-wrap { margin-top: 0.875rem; }
   .drop-zone[hidden] ~ .progress-wrap { margin-top: 0; }
-  .progress-wrap { margin-top: 0.75rem; animation: fadeIn 0.3s ease; }
-  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 
   .progress-track {
-    height: 4px;
-    background: var(--border);
-    border-radius: 9999px;
+    height: 6px;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 999px;
     overflow: hidden;
-    position: relative;
-  }
-  .progress-track::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.3) 50%, transparent 100%);
-    animation: shimmer 1.5s infinite;
-  }
-  @keyframes shimmer {
-    0% { transform: translateX(-100%); }
-    100% { transform: translateX(100%); }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .progress-track::before { animation: none; }
   }
 
   .progress-bar {
     height: 100%;
     width: 0%;
-    background: var(--accent-gradient);
-    border-radius: 9999px;
-    transition: width 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-    position: relative;
-    z-index: 1;
+    background: var(--primary);
+    border-radius: 999px;
+    transition: width 0.35s ease;
   }
-  .progress-bar.complete { background: var(--success); }
+
   .progress-bar.error { background: var(--danger); }
-  .progress-bar.indeterminate {
-    width: 35% !important;
-    animation: progressSlide 1.4s ease-in-out infinite;
+  .progress-bar.processing {
+    background: repeating-linear-gradient(
+      -45deg,
+      var(--primary),
+      var(--primary) 10px,
+      var(--primary-strong) 10px,
+      var(--primary-strong) 20px
+    );
+    background-size: 28px 28px;
+    animation: stripes 0.8s linear infinite;
   }
-  @keyframes progressSlide {
-    0% { transform: translateX(-180%); }
-    50% { transform: translateX(350%); }
-    100% { transform: translateX(350%); }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .progress-bar.indeterminate { animation: none; width: 100% !important; }
+
+  @keyframes stripes {
+    from { background-position: 0 0; }
+    to { background-position: 28px 0; }
   }
 
   .progress-info {
     display: flex;
     justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
     margin-top: 0.5rem;
     font-size: 0.75rem;
-    color: var(--fg-muted);
-    font-family: "JetBrains Mono", monospace;
+    color: var(--ink-muted);
+    font-family: "IBM Plex Mono", monospace;
   }
-  .progress-pct { color: var(--fg); font-weight: 500; }
+
+  #progressStatus {
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .progress-pct {
+    color: var(--ink);
+    font-weight: 600;
+    flex-shrink: 0;
+  }
 
   /* Result */
   .result {
-    margin-top: 0.75rem;
-    padding: 1rem;
-    background: linear-gradient(135deg, var(--accent-light) 0%, color-mix(in srgb, var(--accent-light) 70%, transparent) 100%);
-    border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
+    margin-top: 1rem;
+    padding: 1.125rem;
+    background: var(--surface-alt);
+    border: 1px solid color-mix(in srgb, var(--primary) 35%, var(--border));
+    border-left: 4px solid var(--primary);
     border-radius: var(--radius-sm);
-    animation: popIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-  }
-  @keyframes popIn {
-    from { opacity: 0; transform: scale(0.95) translateY(8px); }
-    to { opacity: 1; transform: none; }
   }
 
   .result-title {
@@ -449,107 +425,134 @@
     gap: 0.5rem;
     font-size: 0.9375rem;
     font-weight: 700;
-    color: var(--accent);
-    margin-bottom: 0.5rem;
+    color: var(--primary);
+    margin-bottom: 0.375rem;
+    white-space: nowrap;
   }
-  .result-title::before {
-    content: "";
-    width: 8px;
-    height: 8px;
-    background: var(--success);
-    border-radius: 50%;
-    box-shadow: 0 0 12px var(--success);
+
+  .result-name {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-bottom: 0.25rem;
   }
-  .result-name { font-family: "JetBrains Mono", monospace; font-size: 0.75rem; color: var(--fg); word-break: break-word; margin-bottom: 0.25rem; }
-  .result-meta { font-size: 0.75rem; color: var(--fg-muted); margin-bottom: 1rem; }
+
+  .result-meta {
+    font-size: 0.75rem;
+    color: var(--ink-muted);
+    white-space: nowrap;
+    margin-bottom: 0.875rem;
+  }
 
   /* Error */
   .error {
-    margin-top: 0.75rem;
+    margin-top: 1rem;
     padding: 1rem 1.125rem;
-    background: var(--danger-light);
-    border: 1px solid color-mix(in srgb, var(--danger) 30%, transparent);
+    background: var(--danger-soft);
+    border: 1px solid color-mix(in srgb, var(--danger) 35%, transparent);
     border-left: 4px solid var(--danger);
     border-radius: var(--radius-sm);
-    animation: shakeIn 0.4s ease;
-  }
-  @keyframes shakeIn {
-    0%, 100% { transform: translateX(0); }
-    25% { transform: translateX(-6px); }
-    75% { transform: translateX(6px); }
   }
 
-  .error-title { display: flex; align-items: center; gap: 0.5rem; font-size: 0.875rem; font-weight: 700; color: var(--danger); margin-bottom: 0.375rem; }
-  .error-title svg { width: 1.25rem; height: 1.25rem; flex-shrink: 0; }
-  .error-text { font-size: 0.8125rem; line-height: 1.6; color: var(--fg-muted); white-space: pre-wrap; }
-
-  /* Footer */
-  .footer {
-    max-width: 400px;
-    font-size: 0.625rem;
-    color: var(--fg-muted);
-    text-align: center;
-    line-height: 1.5;
-    opacity: 0.7;
-    flex-shrink: 0;
+  .error-title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--danger);
+    margin-bottom: 0.375rem;
   }
-  .footer a { color: var(--accent); text-decoration: none; font-weight: 500; }
-  .footer a:hover { text-decoration: underline; }
+  .error-title svg { width: 1.125rem; height: 1.125rem; flex-shrink: 0; }
+  .error-text {
+    font-size: 0.8125rem;
+    line-height: 1.55;
+    color: var(--ink-muted);
+    white-space: pre-wrap;
+  }
 
-  /* Responsive */
+  /* Responsive: stack on tablet/mobile */
+  @media (max-width: 720px) {
+    body { padding: 0.875rem; }
+    .shell {
+      max-width: 440px;
+      grid-template-columns: 1fr;
+    }
+    .brand-rail {
+      border-right: none;
+      border-bottom: 1px solid var(--border);
+      padding: 1.25rem 1.25rem 1rem;
+      gap: 0.75rem;
+    }
+    .logo {
+      width: 60px;
+      height: 60px;
+      margin-bottom: 0.5rem;
+    }
+    .brand-rail h1 { font-size: 1.25rem; }
+    .brand-desc { font-size: 0.75rem; margin-top: 0.25rem; }
+    .brand-meta { padding-top: 0.625rem; }
+    .workspace {
+      min-height: 290px;
+      padding: 1.25rem;
+    }
+    .drop-zone {
+      min-height: 156px;
+      padding: 1.125rem 1rem;
+    }
+  }
+
   @media (max-width: 440px) {
-    body { padding: 0.75rem; gap: 0.5rem; }
-    .card { min-height: 310px; }
-    .card-content { padding: 1rem; }
-    .drop-zone { padding: 1.25rem 1rem; }
     .btn-row { flex-direction: column; }
-    .header .badge { padding: 0.1875rem 0.625rem; font-size: 0.5625rem; }
-    .header h1 { font-size: 1.375rem; }
-    .header p { font-size: 0.75rem; }
+    .workspace { min-height: 310px; }
   }
 
-  @media (max-height: 640px) {
-    body { padding: 0.625rem 1rem; gap: 0.5rem; }
-    .header .logo { width: 56px; height: 56px; margin-bottom: 0.25rem; }
-    .header h1 { font-size: 1.375rem; }
-    .header p { font-size: 0.75rem; margin-top: 0.25rem; }
-    .card { min-height: 250px; }
-    .card-content { padding: 1rem; }
-    .drop-zone { padding: 1rem; gap: 0.375rem; }
-  }
-
-  @media (max-height: 480px) {
+  @media (max-height: 540px) {
     body {
       height: auto;
       min-height: 100dvh;
       justify-content: flex-start;
       overflow-y: auto;
     }
-    .card { flex-shrink: 0; }
+    .shell { flex-shrink: 0; }
   }
 
   @media (prefers-contrast: more) {
-    :root { --border: #64748b; }
-    @media (prefers-color-scheme: dark) { :root { --border: #94a3b8; } }
+    :root { --border: #6b7d72; }
+    @media (prefers-color-scheme: dark) { :root { --border: #7d9686; } }
   }
 </style>
 </head>
 <body>
-  <header class="header">
-    <img src="/logo.png" alt="ARB 2027 Logo" class="logo">
-    <span class="badge version-badge" id="versionBadge"><span id="versionText">—</span></span>
-    <h1>ARB 2027 Updater</h1>
-    <p>Sisipkan kode VBA &amp; Ribbon ke file .xlsb Anda — semuanya berjalan di browser, file tidak pernah keluar dari perangkat.</p>
-  </header>
+  <div class="shell">
+    <aside class="brand-rail">
+      <div class="brand-top">
+        <img src="/logo.png" alt="ARB 2027 Logo" class="logo">
+        <span class="version-pill" id="versionBadge"><span id="versionText">—</span></span>
+        <h1>ARB 2027 Updater</h1>
+        <p class="brand-desc">Perbarui kode VBA &amp; Ribbon pada file .xlsb Anda secara instan.</p>
+      </div>
+      <div class="brand-meta">
+        <span><strong>100% Lokal</strong> · tidak diunggah ke server</span>
+        <span class="src-line">Sumber: ARB 2027 · <span id="srcInfo">memuat…</span></span>
+      </div>
+    </aside>
 
-  <main class="card">
-    <div class="card-content">
+    <main class="workspace">
       <div class="drop-zone" id="dropZone" role="button" tabindex="0" aria-describedby="dropFile">
         <input type="file" id="fileInput" accept=".xlsb">
-        <svg class="drop-icon" id="dropIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
-        </svg>
-        <svg class="drop-check" id="dropCheck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+        <div class="drop-icon-wrap" aria-hidden="true">
+          <svg class="drop-icon" id="dropIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
+          </svg>
+          <svg class="drop-check" id="dropCheck" hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"/>
+          </svg>
+        </div>
         <span class="drop-label" id="dropLabel">Taruh file .xlsb di sini atau klik untuk pilih</span>
         <span class="drop-file" id="dropFile">Belum ada file dipilih</span>
       </div>
@@ -587,13 +590,8 @@
         <h2 class="error-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg><span>Terjadi kesalahan</span></h2>
         <p class="error-text" id="errorText"></p>
       </section>
-    </div>
-  </main>
-
-  <footer class="footer">
-    Diproses sepenuhnya di browser Anda — file tidak diunggah ke server manapun<br>
-    Sumber: ARB 2027 · <span id="srcInfo">memuat…</span>
-  </footer>
+    </main>
+  </div>
 
   <script type="module" src="./app.js"></script>
 </body>
