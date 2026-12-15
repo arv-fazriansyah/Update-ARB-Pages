@@ -12,8 +12,7 @@ import {
   parseVersion,
 } from "./lib/inject.js";
 
-const SOURCE_API = "./api/latest-source";
-const ARB_FOLDER_PREFIX = "ARB 2027/";
+const SOURCE_ZIP = "./source/arb-source.zip";
 
 const $ = (id) => document.getElementById(id);
 const ui = {
@@ -64,18 +63,11 @@ function fmtBytes(n) {
 /* ---------- versi ---------- */
 
 async function fetchVersion() {
-  try {
-    const resp = await fetch("./api/version", { cache: "no-store" });
-    if (resp.ok) {
-      const data = await resp.json();
-      if (data && data.version) return cleanVersi(data.version);
-    }
-  } catch { /* fallback */ }
-  try {
-    const resp = await fetch(`${VERSION_URL}?npsn=${encodeURIComponent(NPSN)}`);
-    if (resp.ok) return parseVersion(await resp.text());
-  } catch { /* fallback */ }
-  return YEAR;
+  const resp = await fetch("./api/version", { cache: "no-store" });
+  if (!resp.ok) throw new Error(`Gagal ambil versi (HTTP ${resp.status})`);
+  const data = await resp.json();
+  if (!data?.version) throw new Error("Versi tidak valid dari API");
+  return cleanVersi(data.version);
 }
 
 function getVersion() {
@@ -97,27 +89,11 @@ function getVersion() {
 function loadSource() {
   if (!sourcePromise) {
     sourcePromise = (async () => {
-      const resp = await fetch(SOURCE_API, { cache: "no-store" });
-      if (!resp.ok) throw new Error(`Gagal memuat source dari API (HTTP ${resp.status}).`);
+      const resp = await fetch(SOURCE_ZIP, { cache: "force-cache" });
+      if (!resp.ok) throw new Error(`Gagal memuat source (HTTP ${resp.status}).`);
       const buf = await resp.arrayBuffer();
       if (buf.byteLength < 1024) throw new Error("Source kosong.");
-
-      // Unzip dan filter hanya entry di bawah folder ARB 2027/
-      const archive = unzipSync(new Uint8Array(buf));
-      const sourceFiles = {};
-      let count = 0;
-      for (const [path, data] of Object.entries(archive)) {
-        if (path.startsWith(ARB_FOLDER_PREFIX)) {
-          const relativePath = path.slice(ARB_FOLDER_PREFIX.length);
-          if (relativePath) { // skip folder entry itself
-            sourceFiles[relativePath] = data;
-            count++;
-          }
-        }
-      }
-      if (count === 0) throw new Error(`Folder '${ARB_FOLDER_PREFIX}' tidak ditemukan di source.`);
-      console.log(`[source] Loaded ${count} entries from ${ARB_FOLDER_PREFIX}`);
-      return sourceFiles;
+      return buf;
     })().catch((e) => {
       sourcePromise = null;
       throw e;
@@ -132,20 +108,13 @@ let worker = null;
 
 function getWorker() {
   if (worker === null) {
-    try {
-      worker = new Worker("./worker/inject-worker.js", { type: "module" });
-    } catch {
-      worker = false;
-    }
+    worker = new Worker("./worker/inject-worker.js", { type: "module" });
   }
-  return worker || null;
+  return worker;
 }
 
-function runInject(targetBytes, sourceFiles) {
+function runInject(targetBytes, sourceBytes) {
   const w = getWorker();
-  if (!w) {
-    return Promise.resolve(inject(targetBytes, sourceFiles));
-  }
   return new Promise((resolve, reject) => {
     const onMessage = (event) => {
       cleanup();
@@ -164,8 +133,7 @@ function runInject(targetBytes, sourceFiles) {
     w.addEventListener("message", onMessage);
     w.addEventListener("error", onError);
     const copy = targetBytes.slice();
-    // Send sourceFiles object directly (structured clone)
-    w.postMessage({ target: copy.buffer, sourceFiles }, [copy.buffer]);
+    w.postMessage({ target: copy.buffer, source: sourceBytes }, [copy.buffer]);
   });
 }
 
@@ -274,8 +242,8 @@ async function run() {
   try {
     const versi = await getVersion();
 
-    setProgress(15, "Menyiapkan source (download dari GitHub)…");
-    const sourceFiles = await loadSource();
+    setProgress(15, "Menyiapkan source…");
+    const sourceBytes = await loadSource();
     await tick();
 
     setProgress(25, "Membaca berkas…");
@@ -283,15 +251,7 @@ async function run() {
     await tick();
 
     setProgress(40, "Update VBA dan ribbon — jangan tutup tab ini…", "processing");
-    let hasil;
-    try {
-      hasil = await runInject(targetBytes, sourceFiles);
-    } catch (err) {
-      if (!getWorker()) throw err;
-      console.warn("Worker gagal, fallback ke main thread:", err);
-      worker = false;
-      hasil = inject(targetBytes, sourceFiles);
-    }
+    const hasil = await runInject(targetBytes, sourceBytes);
     const { bytes, replaced, added } = hasil;
 
     setProgress(85, "Menyusun berkas hasil…");
@@ -352,17 +312,13 @@ if (ui.appTitle) ui.appTitle.textContent = `ARB ${YEAR} Updater`;
 if (ui.srcFolder) ui.srcFolder.textContent = FOLDER;
 getVersion();
 
-// source info (fetch dari API untuk hitung entry)
-fetch(SOURCE_API, { method: "HEAD", cache: "no-store" })
-  .then((r) => {
-    if (r.ok) {
-      ui.srcInfo.textContent = "Mengunduh source terbaru dari GitHub…";
-      // Trigger loadSource to get actual count
-      loadSource().then((sourceFiles) => {
-        ui.srcInfo.textContent = `${Object.keys(sourceFiles).length} berkas (live dari GitHub)`;
-      }).catch(() => { ui.srcInfo.textContent = "Source dari GitHub"; });
-    } else {
-      ui.srcInfo.textContent = "Gagal cek source";
-    }
+// source info
+fetch("./source/source.json", { cache: "force-cache" })
+  .then((r) => (r.ok ? r.json() : null))
+  .then((meta) => {
+    if (!meta) return;
+    if (ui.srcFolder && meta.folder) ui.srcFolder.textContent = meta.folder;
+    const built = meta.built ? meta.built.slice(0, 10) : "";
+    ui.srcInfo.textContent = `${meta.files.length} berkas${built ? ` · ${built}` : ""}`;
   })
-  .catch(() => { ui.srcInfo.textContent = "Source dari GitHub"; });
+  .catch(() => { ui.srcInfo.textContent = "35 berkas"; });

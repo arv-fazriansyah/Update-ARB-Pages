@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ARB 2027 Updater</title>
+<meta name="description" content="Memperbarui VBA dan Ribbon ARB 2027 pada file .xlsb — 100% di browser, file tidak keluar dari perangkat.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f2f5f3;
+    --grid-line: rgba(15, 118, 74, 0.055);
+    --surface: #ffffff;
+    --surface-alt: #e9efea;
+    --surface-hover: #dfeae2;
+    --ink: #111c16;
+    --ink-muted: #52665a;
+    --primary: #0f764a;
+    --primary-strong: #0a5c39;
+    --primary-ink: #ffffff;
+    --primary-soft: rgba(15, 118, 74, 0.1);
+    --border: #d1ddd5;
+    --border-strong: #a7bdb0;
+    --danger: #c8372d;
+    --danger-soft: #fdf1f0;
+    --warning: #b45309;
+    --warning-soft: #fef6e7;
+    --shadow: 0 18px 40px -16px rgba(17, 28, 22, 0.14), 0 2px 6px rgba(17, 28, 22, 0.05);
+    --radius: 12px;
+    --radius-sm: 8px;
+    --focus: #0f764a;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0b120e;
+      --grid-line: rgba(34, 197, 126, 0.05);
+      --surface: #121c16;
+      --surface-alt: #18251e;
+      --surface-hover: #1f3027;
+      --ink: #ecf3ee;
+      --ink-muted: #8ea396;
+      --primary: #22c57e;
+      --primary-strong: #18a868;
+      --primary-ink: #071910;
+      --primary-soft: rgba(34, 197, 126, 0.12);
+      --border: #25372d;
+      --border-strong: #385244;
+      --danger: #f06459;
+      --danger-soft: rgba(240, 100, 89, 0.12);
+      --warning: #fbbf24;
+      --warning-soft: rgba(251, 191, 36, 0.12);
+      --shadow: 0 24px 48px -16px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.35);
+      --focus: #22c57e;
+    }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  [hidden] { display: none !important; }
+  html { -webkit-text-size-adjust: 100%; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+
+  body {
+    min-height: 100vh;
+    height: 100dvh;
+    background-color: var(--bg);
+    background-image:
+      linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+    background-size: 28px 28px;
+    color: var(--ink);
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    font-size: 15px;
+    line-height: 1.55;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1.25rem;
+    gap: 0.75rem;
+    overflow: hidden;
+  }
+
+  /* Workbench shell */
+  .shell {
+    width: 100%;
+    max-width: 720px;
+    flex: 0 1 auto;
+    min-height: 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    display: grid;
+    grid-template-columns: 310px 1fr;
+    overflow: hidden;
+    animation: shellIn 0.35s ease-out;
+  }
+
+  @keyframes shellIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  /* Left rail: brand & status */
+  .brand-rail {
+    background: var(--surface-alt);
+    border-right: 1px solid var(--border);
+    padding: 1.5rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+  }
+
+  .brand-top {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+  }
+
+  .logo {
+    display: block;
+    width: 76px;
+    height: 76px;
+    margin: 0 auto 0.875rem;
+    object-fit: contain;
+  }
+
+  .version-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.2rem 0.625rem;
+    border-radius: 6px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    border: 1px solid color-mix(in srgb, var(--primary) 28%, transparent);
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    margin-bottom: 0.625rem;
+    white-space: nowrap;
+  }
+
+  .version-pill::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--primary);
+  }
+
+  @keyframes versionShimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+
+  .version-pill.is-skeleton {
+    min-width: 72px;
+    color: transparent;
+    border-color: transparent;
+    background: linear-gradient(
+      90deg,
+      var(--surface) 25%,
+      var(--border) 50%,
+      var(--surface) 75%
+    );
+    background-size: 200% 100%;
+    animation: versionShimmer 1.4s ease-in-out infinite;
+    user-select: none;
+  }
+  .version-pill.is-skeleton::before { opacity: 0; }
+
+  .brand-rail h1 {
+    font-size: 1.375rem;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+
+  .brand-desc {
+    margin-top: 0.5rem;
+    font-size: 0.8125rem;
+    color: var(--ink-muted);
+    line-height: 1.5;
+  }
+
+  .brand-meta {
+    width: 100%;
+    padding-top: 0.875rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.6875rem;
+    color: var(--ink-muted);
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .brand-meta > span {
+    white-space: nowrap;
+  }
+
+  .brand-meta strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .src-line {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.65rem;
+    white-space: nowrap;
+  }
+
+  /* Right pane: workspace */
+  .workspace {
+    min-width: 0;
+    min-height: 340px;
+    padding: 1.75rem;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    justify-content: safe center;
+  }
+
+  /* Drop zone */
+  .drop-zone {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 0.5rem;
+    width: 100%;
+    min-height: 186px;
+    padding: 1.5rem 1.25rem;
+    background: var(--bg);
+    border: 1.5px dashed var(--border-strong);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: border-color 0.18s ease, background-color 0.18s ease;
+    position: relative;
+  }
+
+  .drop-zone:hover {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+  }
+
+  .drop-zone:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+    border-color: var(--primary);
+  }
+
+  .drop-zone.drag {
+    border-color: var(--primary);
+    border-style: solid;
+    background: var(--primary-soft);
+  }
+
+  .drop-zone.has-file {
+    border-style: solid;
+    border-color: var(--primary);
+    background: var(--primary-soft);
+  }
+
+  .drop-zone input { display: none; }
+
+  .drop-icon-wrap {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    display: grid;
+    place-items: center;
+    margin-bottom: 0.25rem;
+  }
+
+  .drop-icon,
+  .drop-check {
+    width: 1.375rem;
+    height: 1.375rem;
+    color: var(--primary);
+  }
+
+  .drop-label {
+    font-size: clamp(0.7rem, 3vw, 0.875rem);
+    font-weight: 600;
+    color: var(--ink);
+    max-width: 100%;
+    white-space: nowrap;
+  }
+
+  .drop-file {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.75rem;
+    color: var(--ink-muted);
+    max-width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .drop-zone.has-file .drop-file {
+    color: var(--primary);
+    font-weight: 600;
+  }
+
+  /* Buttons */
+  .btn-row {
+    display: flex;
+    gap: 0.625rem;
+    margin-top: 0.875rem;
+  }
+  .btn-row > * { flex: 1; }
+  .drop-zone[hidden] + .btn-row { display: none; }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    width: 100%;
+    min-height: 44px;
+    padding: 0.625rem 1rem;
+    font-family: inherit;
+    font-size: 0.875rem;
+    font-weight: 600;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
+    border: 1px solid transparent;
+  }
+
+  .btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .btn:disabled { opacity: 0.48; cursor: not-allowed; }
+  .btn svg { width: 1.125rem; height: 1.125rem; flex-shrink: 0; }
+
+  .btn-primary {
+    color: var(--primary-ink);
+    background: var(--primary);
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: var(--primary-strong);
+  }
+  .btn-primary:active:not(:disabled) { transform: translateY(1px); }
+
+  .btn-ghost {
+    color: var(--ink);
+    background: var(--surface-alt);
+    border-color: var(--border);
+  }
+  .btn-ghost:hover:not(:disabled) {
+    background: var(--surface-hover);
+    border-color: var(--border-strong);
+  }
+
+  /* Progress */
+  .progress-wrap { margin-top: 0.875rem; }
+  .drop-zone[hidden] ~ .progress-wrap { margin-top: 0; }
+
+  .progress-track {
+    height: 6px;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .progress-bar {
+    height: 100%;
+    width: 0%;
+    background: var(--primary);
+    border-radius: 999px;
+    transition: width 0.35s ease;
+  }
+
+  .progress-bar.error { background: var(--danger); }
+  .progress-bar.processing {
+    background: repeating-linear-gradient(
+      -45deg,
+      var(--primary),
+      var(--primary) 10px,
+      var(--primary-strong) 10px,
+      var(--primary-strong) 20px
+    );
+    background-size: 28px 28px;
+    animation: stripes 0.8s linear infinite;
+  }
+
+  @keyframes stripes {
+    from { background-position: 0 0; }
+    to { background-position: 28px 0; }
+  }
+
+  .progress-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+    font-size: clamp(0.65rem, 2.7vw, 0.75rem);
+    color: var(--ink-muted);
+  }
+
+  #progressStatus {
+    white-space: nowrap;
+  }
+
+  .progress-pct {
+    font-family: "IBM Plex Mono", monospace;
+    color: var(--ink);
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+
+  /* Warning pengingat unblock */
+  .unblock-warning {
+    margin-top: 0.875rem;
+    padding: 0.75rem 0.875rem;
+    background: var(--warning-soft);
+    border: 1px solid color-mix(in srgb, var(--warning) 35%, transparent);
+    border-left: 4px solid var(--warning);
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: flex-start;
+    gap: 0.625rem;
+    font-size: 0.75rem;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+
+  .unblock-warning svg {
+    width: 1rem;
+    height: 1rem;
+    color: var(--warning);
+    flex-shrink: 0;
+    margin-top: 0.125rem;
+  }
+
+  .unblock-warning strong {
+    color: var(--warning);
+    font-weight: 700;
+  }
+
+  .workspace:has(#result:not([hidden])) .unblock-warning,
+  .workspace:has(#error:not([hidden])) .unblock-warning {
+    display: none;
+  }
+
+  /* Result */
+  .result {
+    margin-top: 1rem;
+    padding: 1.125rem;
+    background: var(--surface-alt);
+    border: 1px solid color-mix(in srgb, var(--primary) 35%, var(--border));
+    border-left: 4px solid var(--primary);
+    border-radius: var(--radius-sm);
+  }
+
+  .result-title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9375rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 0.375rem;
+    white-space: nowrap;
+  }
+
+  .result-name {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-bottom: 0.25rem;
+  }
+
+  .result-meta {
+    font-size: 0.75rem;
+    color: var(--ink-muted);
+    white-space: nowrap;
+    margin-bottom: 0.875rem;
+  }
+
+  /* Error */
+  .error {
+    margin-top: 1rem;
+    padding: 1rem 1.125rem;
+    background: var(--danger-soft);
+    border: 1px solid color-mix(in srgb, var(--danger) 35%, transparent);
+    border-left: 4px solid var(--danger);
+    border-radius: var(--radius-sm);
+  }
+
+  .error-title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--danger);
+    margin-bottom: 0.375rem;
+  }
+  .error-title svg { width: 1.125rem; height: 1.125rem; flex-shrink: 0; }
+  .error-text {
+    font-size: 0.8125rem;
+    line-height: 1.55;
+    color: var(--ink-muted);
+    white-space: pre-wrap;
+  }
+
+  /* Responsive: stack on tablet/mobile */
+  @media (max-width: 720px) {
+    body { padding: 0.875rem; }
+    .shell {
+      max-width: 440px;
+      grid-template-columns: 1fr;
+    }
+    .brand-rail {
+      border-right: none;
+      border-bottom: 1px solid var(--border);
+      padding: 1.25rem 1.25rem 1rem;
+      gap: 0.75rem;
+    }
+    .logo {
+      width: 60px;
+      height: 60px;
+      margin-bottom: 0.5rem;
+    }
+    .brand-rail h1 { font-size: 1.25rem; }
+    .brand-desc { font-size: 0.75rem; margin-top: 0.25rem; }
+    .brand-meta { padding-top: 0.625rem; }
+    .workspace {
+      min-height: 290px;
+      padding: 1.25rem;
+    }
+    .drop-zone {
+      min-height: 156px;
+      padding: 1.125rem 1rem;
+    }
+  }
+
+  @media (max-width: 440px) {
+    .btn-row { flex-direction: column; }
+    .workspace { min-height: 310px; }
+  }
+
+  @media (max-height: 540px) {
+    body {
+      height: auto;
+      min-height: 100dvh;
+      justify-content: flex-start;
+      overflow-y: auto;
+    }
+    .shell { flex-shrink: 0; }
+  }
+
+  @media (prefers-contrast: more) {
+    :root { --border: #6b7d72; }
+    @media (prefers-color-scheme: dark) { :root { --border: #7d9686; } }
+  }
+</style>
+</head>
+<body>
+  <div class="shell">
+    <aside class="brand-rail">
+      <div class="brand-top">
+        <img src="/logo.png" alt="ARB 2027 Logo" class="logo">
+        <span class="version-pill is-skeleton" id="versionBadge"><span id="versionText">2027.00</span></span>
+        <h1 id="appTitle">ARB 2027 Updater</h1>
+        <p class="brand-desc">Perbarui aplikasi ARB Anda secara instan. Semua proses berjalan langsung di browser tanpa mengirim file ke server, sehingga data Anda tetap aman.</p>
+      </div>
+      <div class="brand-meta">
+        <span><strong>100% Lokal</strong> · tidak diunggah ke server</span>
+        <span class="src-line">Sumber: <span id="srcFolder">ARB 2027</span> · <span id="srcInfo">memuat…</span></span>
+      </div>
+    </aside>
+
+    <main class="workspace">
+      <div class="drop-zone" id="dropZone" role="button" tabindex="0" aria-describedby="dropFile">
+        <input type="file" id="fileInput" accept=".xlsb">
+        <div class="drop-icon-wrap" aria-hidden="true">
+          <svg class="drop-icon" id="dropIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
+          </svg>
+          <svg class="drop-check" id="dropCheck" hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"/>
+          </svg>
+        </div>
+        <span class="drop-label" id="dropLabel">Taruh file aplikasi ARB di sini atau klik untuk pilih</span>
+        <span class="drop-file" id="dropFile">Belum ada file dipilih</span>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-primary" id="runBtn" type="button" disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+          <span id="runLabel">Mulai proses</span>
+        </button>
+        <button class="btn btn-ghost" id="clearBtn" type="button" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          <span>Hapus</span>
+        </button>
+      </div>
+
+      <div class="progress-wrap" id="progressWrap" hidden>
+        <div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
+        <div class="progress-info"><span id="progressStatus">Menyiapkan…</span><span class="progress-pct" id="progressPct">0%</span></div>
+        <div class="unblock-warning" role="note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <span><strong>Penting:</strong> Setelah file selesai diunduh, klik kanan file → <strong>Properties</strong> → centang <strong>Unblock</strong> agar macro VBA berjalan di Excel.</span>
+        </div>
+      </div>
+
+      <section class="result" id="result" hidden tabindex="-1" aria-labelledby="resultTitle">
+        <h2 id="resultTitle" class="result-title">File siap diunduh</h2>
+        <p class="result-name" id="resultName"></p>
+        <p class="result-meta" id="resultMeta"></p>
+        <div class="btn-row">
+          <a class="btn btn-primary" id="downloadLink" href="#" download>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"/><path d="m8 12 4 4 4-4"/><path d="M4 20h16"/></svg>
+            <span>Unduh file</span>
+          </a>
+          <button class="btn btn-ghost" id="againBtn" type="button">Proses file lain</button>
+        </div>
+      </section>
+
+      <section class="error" id="error" role="alert" hidden>
+        <h2 class="error-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg><span>Terjadi kesalahan</span></h2>
+        <p class="error-text" id="errorText"></p>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
