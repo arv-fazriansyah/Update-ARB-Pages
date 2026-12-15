@@ -4,6 +4,8 @@ on:
   repository_dispatch:
     types: [update-source]
   workflow_dispatch:
+  schedule:
+    - cron: '0 2 * * *'  # jalan tiap jam 02:00 UTC
 
 permissions:
   contents: write
@@ -14,8 +16,6 @@ jobs:
     steps:
       - name: Checkout Update-ARB-Pages
         uses: actions/checkout@v4
-        with:
-          ref: theme/emerald-ledger
 
       - name: Setup Python
         uses: actions/setup-python@v5
@@ -34,4 +34,4 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add public/source/arb-source.zip public/source/source.json
           git diff --staged --quiet || git commit -m "chore: update source zip ($(date +%F))"
-          git push origin theme/emerald-ledger
+          git push origin master
