@@ -65,20 +65,15 @@ const json = (body, status = 200) =>
   });
 
 export async function onRequestGet({ env = {} } = {}) {
-  const year = env.ARB_YEAR || DEFAULT_YEAR;
   const versionUrl = env.ARB_VERSION_URL || DEFAULT_VERSION_URL;
   const npsn = env.ARB_NPSN || DEFAULT_NPSN;
 
-  try {
-    const resp = await fetch(`${versionUrl}?npsn=${encodeURIComponent(npsn)}`, {
-      headers: { "user-agent": "arb-web/1.0" },
-    });
-    if (!resp.ok) {
-      return json({ version: year, source: "fallback", reason: `HTTP ${resp.status}` });
-    }
-    const text = await resp.text();
-    return json({ version: parseVersion(text, year), source: "remote" });
-  } catch (err) {
-    return json({ version: year, source: "fallback", reason: String(err) });
+  const resp = await fetch(`${versionUrl}?npsn=${encodeURIComponent(npsn)}`, {
+    headers: { "user-agent": "arb-web/1.0" },
+  });
+  if (!resp.ok) {
+    return json({ error: `Gagal ambil versi: HTTP ${resp.status}` }, 502);
   }
+  const text = await resp.text();
+  return json({ version: parseVersion(text), source: "remote" });
 }

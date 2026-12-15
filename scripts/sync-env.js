@@ -27,12 +27,17 @@ function parseEnvFile(filePath) {
 }
 
 const fileEnv = parseEnvFile(envPath);
-const get = (key, fallback) => process.env[key] || fileEnv[key] || fallback;
 
-const year = get("ARB_YEAR", "2027");
-const folder = get("ARB_FOLDER", `ARB ${year}`);
-const versionUrl = get("ARB_VERSION_URL", `https://user.fazriansyah.eu.org/rbk${year}`);
-const npsn = get("ARB_NPSN", "12345");
+function get(key) {
+  const val = process.env[key] || fileEnv[key];
+  if (!val) throw new Error(`Environment variable ${key} tidak di-set`);
+  return val;
+}
+
+const year = get("ARB_YEAR");
+const folder = get("ARB_FOLDER");
+const versionUrl = get("ARB_VERSION_URL");
+const npsn = get("ARB_NPSN");
 
 const content = `// Dihasilkan otomatis oleh scripts/sync-env.js dari .env — jangan edit manual.
 export const YEAR = ${JSON.stringify(year)};

@@ -37,28 +37,24 @@ def load_env(path: Path) -> dict[str, str]:
 
 
 _ENV = load_env(ROOT / ".env")
-GITHUB_REPO = os.environ.get("ARB_REPO") or _ENV.get("ARB_REPO", "arv-fazriansyah/updateARB")
-GITHUB_BRANCHES = ["main", "master"]
-ARB_FOLDER = os.environ.get("ARB_FOLDER") or _ENV.get("ARB_FOLDER", f"ARB {os.environ.get('ARB_YEAR') or _ENV.get('ARB_YEAR', '2027')}")
+GITHUB_REPO = os.environ["ARB_REPO"] if "ARB_REPO" in os.environ else _ENV["ARB_REPO"]
+GITHUB_BRANCH = "main"
+ARB_FOLDER = os.environ["ARB_FOLDER"] if "ARB_FOLDER" in os.environ else _ENV["ARB_FOLDER"]
 
 
 def download_repo() -> tuple[Path, str]:
     work = Path(tempfile.mkdtemp(prefix="arb-src-"))
     repo_zip = work / "repo.zip"
-    for branch in GITHUB_BRANCHES:
-        url = f"https://github.com/{GITHUB_REPO}/archive/refs/heads/{branch}.zip"
-        try:
-            urllib.request.urlretrieve(url, repo_zip)
-        except Exception as exc:  # coba branch berikutnya
-            print(f"  gagal {branch}: {exc}")
-            continue
-        print(f"  terunduh dari branch {branch}")
-        with zipfile.ZipFile(repo_zip) as zf:
-            zf.extractall(work / "x")
-        roots = [p for p in (work / "x").iterdir() if p.is_dir()]
-        if roots:
-            return roots[0], branch
-    raise SystemExit("Gagal mengunduh source dari GitHub.")
+    branch = GITHUB_BRANCH
+    url = f"https://github.com/{GITHUB_REPO}/archive/refs/heads/{branch}.zip"
+    urllib.request.urlretrieve(url, repo_zip)
+    print(f"  terunduh dari branch {branch}")
+    with zipfile.ZipFile(repo_zip) as zf:
+        zf.extractall(work / "x")
+    roots = [p for p in (work / "x").iterdir() if p.is_dir()]
+    if not roots:
+        raise SystemExit("Gagal ekstrak repo.")
+    return roots[0], branch
 
 
 def main() -> None:

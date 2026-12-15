@@ -63,18 +63,11 @@ function fmtBytes(n) {
 /* ---------- versi ---------- */
 
 async function fetchVersion() {
-  try {
-    const resp = await fetch("./api/version", { cache: "no-store" });
-    if (resp.ok) {
-      const data = await resp.json();
-      if (data && data.version) return cleanVersi(data.version);
-    }
-  } catch { /* fallback */ }
-  try {
-    const resp = await fetch(`${VERSION_URL}?npsn=${encodeURIComponent(NPSN)}`);
-    if (resp.ok) return parseVersion(await resp.text());
-  } catch { /* fallback */ }
-  return YEAR;
+  const resp = await fetch("./api/version", { cache: "no-store" });
+  if (!resp.ok) throw new Error(`Gagal ambil versi (HTTP ${resp.status})`);
+  const data = await resp.json();
+  if (!data?.version) throw new Error("Versi tidak valid dari API");
+  return cleanVersi(data.version);
 }
 
 function getVersion() {
@@ -115,21 +108,13 @@ let worker = null;
 
 function getWorker() {
   if (worker === null) {
-    try {
-      worker = new Worker("./worker/inject-worker.js", { type: "module" });
-    } catch {
-      worker = false;
-    }
+    worker = new Worker("./worker/inject-worker.js", { type: "module" });
   }
-  return worker || null;
+  return worker;
 }
 
 function runInject(targetBytes, sourceBytes) {
   const w = getWorker();
-  if (!w) {
-    const sourceFiles = unzipSync(new Uint8Array(sourceBytes));
-    return Promise.resolve(inject(targetBytes, sourceFiles));
-  }
   return new Promise((resolve, reject) => {
     const onMessage = (event) => {
       cleanup();
@@ -266,16 +251,7 @@ async function run() {
     await tick();
 
     setProgress(40, "Update VBA dan ribbon — jangan tutup tab ini…", "processing");
-    let hasil;
-    try {
-      hasil = await runInject(targetBytes, sourceBytes);
-    } catch (err) {
-      if (!getWorker()) throw err;
-      console.warn("Worker gagal, fallback ke main thread:", err);
-      worker = false;
-      const sourceFiles = unzipSync(new Uint8Array(sourceBytes));
-      hasil = inject(targetBytes, sourceFiles);
-    }
+    const hasil = await runInject(targetBytes, sourceBytes);
     const { bytes, replaced, added } = hasil;
 
     setProgress(85, "Menyusun berkas hasil…");
