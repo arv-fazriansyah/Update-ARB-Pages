@@ -3,11 +3,12 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "UPDATE ARB 2027 — inject VBA + ribbon ke .xlsb, 100% di browser (Cloudflare Pages).",
+  "description": "UPDATE ARB 2027 — inject VBA + ribbon ke .xlsb, 100% di browser (Cloudflare Worker + Static Assets).",
   "scripts": {
     "build:config": "node scripts/sync-env.js",
     "build:source": "python scripts/build-source.py",
     "test": "node scripts/test-inject.js",
-    "dev": "npx wrangler pages dev public"
+    "dev": "npx wrangler dev",
+    "deploy": "npx wrangler deploy"
   }
 }

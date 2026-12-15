@@ -36,10 +36,9 @@ def load_env(path: Path) -> dict[str, str]:
     return env
 
 
-_ENV = load_env(ROOT / ".env")
-GITHUB_REPO = os.environ["ARB_REPO"] if "ARB_REPO" in os.environ else _ENV["ARB_REPO"]
+GITHUB_REPO = os.environ.get("ARB_REPO", "arv-fazriansyah/updateARB")
 GITHUB_BRANCH = "main"
-ARB_FOLDER = os.environ["ARB_FOLDER"] if "ARB_FOLDER" in os.environ else _ENV["ARB_FOLDER"]
+ARB_FOLDER = os.environ.get("ARB_FOLDER", "ARB 2027")
 
 
 def download_repo() -> tuple[Path, str]:

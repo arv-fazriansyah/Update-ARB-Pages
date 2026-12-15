@@ -1,0 +1,14 @@
+name = "arb-web"
+main = "src/worker.js"
+compatibility_date = "2026-11-25"
+
+# Serve static assets (public/) via ASSETS binding.
+# run_worker_first=true agar Worker menangani semua route dulu
+# (API + fallback static), lalu delegasikan ke asset server.
+[assets]
+directory = "public/"
+binding = "ASSETS"
+run_worker_first = true
+
+# No external bindings needed.
+# VERSION/NPSN defaults live in src/worker.js (no .env).

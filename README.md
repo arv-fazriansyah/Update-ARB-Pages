@@ -1,7 +1,7 @@
 # UPDATE ARB 2027 — versi web
 
 Update VBA dan ribbon ARB 2027 pada berkas `.xlsb`, **100% di peramban**.
-Berkas tidak pernah diunggah; Cloudflare Pages hanya menyajikan HTML/JS dan source VBA (±2,9 MB).
+Berkas tidak pernah diunggah; Cloudflare Worker menyajikan HTML/JS + source VBA (±2,9 MB) sebagai Static Assets, plus API proxy versi & latest-source.
 
 ## Cara kerja
 
@@ -19,36 +19,39 @@ dengan fallback ke main thread bila Worker tidak tersedia.
 ## Struktur
 
 ```
-public/
+public/                     Static Assets (di-serve oleh Worker via ASSETS binding)
   index.html                    UI (satu kartu, dua state: input & hasil)
   app.js                        alur UI: versi, source, progress, hasil, unduh
   lib/inject.js                 logika inti (parseVersion, buildFileName, inject)
-  worker/inject-worker.js       jalankan inject() di luar main thread
+  worker/inject-worker.js       Web Worker: jalankan inject() di luar main thread
   vendor/fflate.js              fflate ESM (unzip/zip)
+  config.js                     di-generate oleh scripts/sync-env.js (tanpa .env)
   source/arb-source.zip         35 entry source ARB 2027
   source/source.json            manifest (jumlah berkas, tanggal build, sha256)
-functions/api/version.js        Pages Function: versi dari server (hindari CORS)
+src/
+  worker.js                   Cloudflare Worker: API routes + delegasi static ke ASSETS
+wrangler.toml                 config Worker (main, compatibility_date, [assets] binding)
 scripts/build-source.py         bangun ulang source zip dari repo GitHub
+scripts/sync-env.js            generate public/config.js dari env (atau default)
 scripts/test-inject.js          test logika inject + versi (Node)
 scripts/verify-output.py        verifikasi silang hasil inject (Python zipfile)
 scripts/zip-stats.py            bandingkan metode & rasio kompresi
-scripts/serve.js                static server lokal
-scripts/shot*.py                screenshot UI via browser-use (dev)
+scripts/serve.js                static server lokal (tanpa API)
 ```
 
 ## Jalankan lokal
 
 ```powershell
-cd C:\Users\Fazriansyah\Project-AI\arb-web
+# Static saja (tanpa API versi / latest-source; app fallback ke server remote)
 node scripts/serve.js 8080     # http://127.0.0.1:8080
+
+# Worker penuh (API + static assets) — direkomendasikan
+npx wrangler dev               # http://127.0.0.1:8787
 ```
 
-`/api/version` tidak tersedia di server statis; app otomatis fallback ke
-`https://user.fazriansyah.eu.org/rbk2027`. Untuk menguji Pages Function sekaligus:
-
-```powershell
-npx wrangler pages dev public
-```
+Saat `wrangler dev`, `/api/version` dan `/api/latest-source` tersedia.
+Saat `scripts/serve.js` (static murni), endpoint itu 404 dan app otomatis
+fallback ke `https://user.fazriansyah.eu.org/rbk2027`.
 
 ## Test
 
@@ -72,15 +75,17 @@ python scripts/build-source.py
 Mengunduh `arv-fazriansyah/updateARB` (branch `main`, fallback `master`),
 mengambil folder `ARB 2027`, lalu menulis `public/source/arb-source.zip` + `source.json`.
 
-## Deploy (Cloudflare Pages)
+## Deploy (Cloudflare Worker)
 
 ```powershell
-npx wrangler pages project create arb-web --production-branch main
-npx wrangler pages deploy public --project-name arb-web
+npx wrangler deploy
 ```
 
-Folder `functions/` terdeteksi otomatis (Pages Functions). Tidak perlu KV, R2, atau Worker terpisah:
-CPU berat ada di perangkat pengguna, jadi tetap aman di paket gratis.
+- `public/` di-bundel sebagai **Static Assets** (di-serve otomatis via ASSETS binding).
+- `src/worker.js` menangani API (`/api/version`, `/api/latest-source`) lalu
+  delegasikan request lain ke asset server.
+- Tidak perlu KV, R2, atau Worker terpisah: CPU berat ada di perangkat pengguna,
+  jadi tetap aman di paket gratis.
 
 ## Catatan
 

@@ -1,37 +1,30 @@
-// Sinkronkan .env (atau environment variable CI) ke public/config.js.
+// Sinkronkan environment variable CI ke public/config.js.
+// Jika env tidak set, gunakan nilai default dalam kode.
 // Jalankan: node scripts/sync-env.js
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const envPath = join(root, ".env");
 const outPath = join(root, "public", "config.js");
 
-function parseEnvFile(filePath) {
-  if (!existsSync(filePath)) return {};
-  const result = {};
-  for (const raw of readFileSync(filePath, "utf8").split(/\r?\n/)) {
-    const line = raw.trim();
-    if (!line || line.startsWith("#")) continue;
-    const eq = line.indexOf("=");
-    if (eq <= 0) continue;
-    const key = line.slice(0, eq).trim();
-    let val = line.slice(eq + 1).trim();
-    if ((val.startsWith('"') && val.endsWith('"')) || (val.startsWith("'") && val.endsWith("'"))) {
-      val = val.slice(1, -1);
-    }
-    result[key] = val;
-  }
-  return result;
-}
-
-const fileEnv = parseEnvFile(envPath);
+// Default values jika environment variable tidak di-set
+const DEFAULT_YEAR = "2027";
+const DEFAULT_FOLDER = "ARB 2027";
+const DEFAULT_VERSION_URL = "https://user.fazriansyah.eu.org/rbk2027";
+const DEFAULT_NPSN = "12345";
 
 function get(key) {
-  const val = process.env[key] || fileEnv[key];
-  if (!val) throw new Error(`Environment variable ${key} tidak di-set`);
-  return val;
+  const val = process.env[key];
+  if (val) return val;
+  // Fallback ke default values
+  const defaults = {
+    "ARB_YEAR": DEFAULT_YEAR,
+    "ARB_FOLDER": DEFAULT_FOLDER,
+    "ARB_VERSION_URL": DEFAULT_VERSION_URL,
+    "ARB_NPSN": DEFAULT_NPSN,
+  };
+  return defaults[key];
 }
 
 const year = get("ARB_YEAR");
@@ -39,7 +32,7 @@ const folder = get("ARB_FOLDER");
 const versionUrl = get("ARB_VERSION_URL");
 const npsn = get("ARB_NPSN");
 
-const content = `// Dihasilkan otomatis oleh scripts/sync-env.js dari .env — jangan edit manual.
+const content = `// Dihasilkan otomatis oleh scripts/sync-env.js — nilai default jika env tidak set.
 export const YEAR = ${JSON.stringify(year)};
 export const FOLDER = ${JSON.stringify(folder)};
 export const VERSION_URL = ${JSON.stringify(versionUrl)};

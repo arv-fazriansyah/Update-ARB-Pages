@@ -63,11 +63,19 @@ function fmtBytes(n) {
 /* ---------- versi ---------- */
 
 async function fetchVersion() {
-  const resp = await fetch("./api/version", { cache: "no-store" });
-  if (!resp.ok) throw new Error(`Gagal ambil versi (HTTP ${resp.status})`);
-  const data = await resp.json();
-  if (!data?.version) throw new Error("Versi tidak valid dari API");
-  return cleanVersi(data.version);
+  try {
+    const resp = await fetch("./api/version", { cache: "no-store" });
+    if (!resp.ok) throw new Error(`Versi API HTTP ${resp.status}`);
+    const data = await resp.json();
+    if (!data?.version) throw new Error("Versi tidak valid dari API");
+    return cleanVersi(data.version);
+  } catch (err) {
+    // fallback ke remote server versi (hindari CORS via Pages Function/Worker proxy)
+    const resp = await fetch(VERSION_URL, { cache: "no-store" });
+    if (!resp.ok) throw new Error(`Versi gagal (HTTP ${resp.status})`);
+    const text = await resp.text();
+    return cleanVersi(parseVersion(text));
+  }
 }
 
 function getVersion() {
@@ -132,8 +140,9 @@ function runInject(targetBytes, sourceBytes) {
     };
     w.addEventListener("message", onMessage);
     w.addEventListener("error", onError);
-    const copy = targetBytes.slice();
-    w.postMessage({ target: copy.buffer, source: sourceBytes }, [copy.buffer]);
+    const targetCopy = targetBytes.slice().buffer;
+    const sourceCopy = sourceBytes.slice ? sourceBytes.slice() : new Uint8Array(sourceBytes).slice().buffer;
+    w.postMessage({ target: targetCopy, source: sourceCopy }, [targetCopy, sourceCopy]);
   });
 }
 
