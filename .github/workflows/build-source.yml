@@ -5,7 +5,7 @@ on:
     types: [update-source]
   workflow_dispatch:
   schedule:
-    - cron: '0 2 * * *'  # jalan tiap jam 02:00 UTC
+    - cron: '0 2 * * *'
 
 permissions:
   contents: write
@@ -24,9 +24,6 @@ jobs:
 
       - name: Build source zip
         run: python scripts/build-source.py
-        env:
-          ARB_REPO: ${{ secrets.ARB_REPO }}
-          ARB_FOLDER: ${{ secrets.ARB_FOLDER }}
 
       - name: Commit & Push
         run: |

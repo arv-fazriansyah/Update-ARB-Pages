@@ -1,3 +1,6 @@
 node_modules/
 .test-out/
+.test-out-inject/
 .wrangler/
+__pycache__/
+*.pyc
