@@ -2,8 +2,8 @@
   "folder": "ARB 2027",
   "repo": "arv-fazriansyah/updateARB",
   "branch": "main",
-  "built": "2026-12-16T04:07:05Z",
-  "zip_bytes": 2875858,
+  "built": "2026-12-16T04:31:11Z",
+  "zip_bytes": 2875709,
   "files": [
     {
       "path": "customUI/_rels/customUI.xml.rels",
@@ -177,8 +177,8 @@
     },
     {
       "path": "xl/vbaProject.bin",
-      "size": 10018692,
-      "sha256": "4387c8b76646984ecacafcf80a4078c054f5b05f004d7cfa6babd3a789a28df9"
+      "size": 10019206,
+      "sha256": "f23e58ee9a37c611a38f7eac5705a0028b9e2d79389b77bc1098d258a987e478"
     }
   ]
 }
