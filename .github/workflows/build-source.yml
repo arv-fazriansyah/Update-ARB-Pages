@@ -42,8 +42,11 @@ jobs:
     if: success()
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout Update-ARB-Pages
+      - name: Checkout Update-ARB-Pages (latest master)
         uses: actions/checkout@v4
+        with:
+          ref: master
+          fetch-depth: 0
 
       - name: Setup Node
         uses: actions/setup-node@v4
