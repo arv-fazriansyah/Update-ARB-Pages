@@ -6,6 +6,10 @@ on:
     - cron: '0 */6 * * *'   # fallback tiap 6 jam
   repository_dispatch:
     types: [update-source]
+  push:
+    branches: [master]
+    paths:
+      - 'public/**'          # auto-deploy saat app.js / asset web berubah
 
 permissions:
   contents: write

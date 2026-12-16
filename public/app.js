@@ -97,7 +97,9 @@ function getVersion() {
 function loadSource() {
   if (!sourcePromise) {
     sourcePromise = (async () => {
-      const resp = await fetch(SOURCE_ZIP, { cache: "force-cache" });
+      // "no-cache" = selalu revalidate ke server (ETag). Jangan "force-cache",
+      // karena itu bikin browser pakai zip LAMA walau server sudah update.
+      const resp = await fetch(SOURCE_ZIP, { cache: "no-cache" });
       if (!resp.ok) throw new Error(`Gagal memuat source (HTTP ${resp.status}).`);
       const buf = await resp.arrayBuffer();
       if (buf.byteLength < 1024) throw new Error("Source kosong.");
@@ -322,7 +324,7 @@ if (ui.srcFolder) ui.srcFolder.textContent = FOLDER;
 getVersion();
 
 // source info
-fetch("./source/source.json", { cache: "force-cache" })
+fetch("./source/source.json", { cache: "no-cache" })
   .then((r) => (r.ok ? r.json() : null))
   .then((meta) => {
     if (!meta) return;
