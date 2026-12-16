@@ -23,7 +23,7 @@ jobs:
           # Ambil tag latest release (include pre-release)
           TAG=$(gh release list -R arv-fazriansyah/updateARB --limit 1 --json tagName --jq '.[0].tagName')
           echo "Latest release tag: $TAG"
-          gh release download -R arv-fazriansyah/updateARB "$TAG" --pattern 'arb-source.zip' --pattern 'source.json' -D public/source/
+          gh release download -R arv-fazriansyah/updateARB "$TAG" --pattern 'arb-source.zip' --pattern 'source.json' -D public/source/ --clobber
           echo "Downloaded:"
           ls -la public/source/
         env:
