@@ -3,15 +3,16 @@ name: Build & Deploy Source
 on:
   workflow_dispatch:
   schedule:
-    - cron: '0 */6 * * *'   # fallback tiap 6 jam kalau release tidak ter-trigger
+    - cron: '0 */6 * * *'   # fallback tiap 6 jam
   repository_dispatch:
     types: [update-source]
 
 permissions:
   contents: write
+  id-token: write
 
 jobs:
-  build-and-deploy:
+  build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Update-ARB-Pages
@@ -32,3 +33,25 @@ jobs:
           git add public/source/arb-source.zip public/source/source.json
           git diff --staged --quiet || git commit -m "chore: update source zip ($(date +%F))"
           git push origin master
+
+  deploy:
+    needs: build
+    if: success()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Update-ARB-Pages
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install wrangler
+        run: npm install -g wrangler@latest
+
+      - name: Deploy to Cloudflare Workers
+        run: npx wrangler deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
