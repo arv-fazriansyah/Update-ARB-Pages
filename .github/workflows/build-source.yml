@@ -1,11 +1,11 @@
 name: Build & Deploy Source
 
 on:
-  repository_dispatch:
-    types: [update-source]
   workflow_dispatch:
   schedule:
-    - cron: '0 2 * * *'
+    - cron: '0 */6 * * *'   # fallback tiap 6 jam kalau release tidak ter-trigger
+  repository_dispatch:
+    types: [update-source]
 
 permissions:
   contents: write
@@ -17,13 +17,13 @@ jobs:
       - name: Checkout Update-ARB-Pages
         uses: actions/checkout@v4
 
-      - name: Setup Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
-
-      - name: Build source zip
-        run: python scripts/build-source.py
+      - name: Download latest source from updateARB Release
+        run: |
+          gh release download -R arv-fazriansyah/updateARB --pattern 'arb-source.zip' --pattern 'source.json' -D public/source/
+          echo "Downloaded:"
+          ls -la public/source/
+        env:
+          GH_TOKEN: ${{ github.token }}
 
       - name: Commit & Push
         run: |
