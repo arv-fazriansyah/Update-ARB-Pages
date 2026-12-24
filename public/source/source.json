@@ -2,9 +2,9 @@
   "folder": "ARB 2027",
   "repo": "arv-fazriansyah/updateARB",
   "branch": "main",
-  "version": "v14",
-  "built": "2026-12-23T15:13:24Z",
-  "zip_bytes": 2910635,
+  "version": "v15",
+  "built": "2026-12-24T06:41:18Z",
+  "zip_bytes": 2933827,
   "files": [
     {
       "path": "customUI/_rels/customUI.xml.rels",
@@ -35,6 +35,16 @@
       "path": "customUI/images/analisis0.png",
       "size": 4576,
       "sha256": "fb4153150e9c104c8f0062b6e124786bcc249c4aa755b8d7bd33160348ebff25"
+    },
+    {
+      "path": "customUI/images/asik.png",
+      "size": 11553,
+      "sha256": "c4d9464789a8e429d3a9815ae4fdc6be9190a31c6c3420f7c8cdb7166544a80f"
+    },
+    {
+      "path": "customUI/images/asik0.png",
+      "size": 11553,
+      "sha256": "c4d9464789a8e429d3a9815ae4fdc6be9190a31c6c3420f7c8cdb7166544a80f"
     },
     {
       "path": "customUI/images/data.png",
